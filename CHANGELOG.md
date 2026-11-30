@@ -24,7 +24,7 @@
 
 **验证**：playwright 无头渲染 materials.html 与轨观页——均 0 JS 错误；碎极三材质（共 8 个 radio）逐个点击无 NaN、统一区间文案全在、编造潜热零残留；轨观补回三处值全显示。截图核对观感：相变图无空行错位、1.2 表三列整齐。`service-worker.js`：`pw-v108` → `pw-v109` 清缓存。构建幂等，audit 全过（48 套产物 / 切换器 / 登记表 / 7b 均 0 异常）、check_no_stale_default 29 页全绿。
 
-**部署**：提交待推送 main；线上 WB 验收链接 https://afecd13252576622f.app.workbuddy.host/?sharecode=ATAMOUH2UX
+**部署**：提交 `53a38f9` 推送 main；线上 WB 验收链接 https://afecd13252576622f.app.workbuddy.host/?sharecode=ATAMOUH2UX
 
 ## 2026-11-25（第二十批）· 补齐莫哲另三套页正文（标准页/mijing/xingluo 旧版主体→11-24 改版全文）/ SW pw-v107→v108
 
