@@ -3,7 +3,7 @@
   "short_name": "衡天 Wiki",
   "description": "基于《衡天⊙ 多维战力量级体系（第五版）》与《材质与破坏能量数据库（第二版）》构建的多维战力与量级百科。",
   "id": "./",
-  "start_url": "./index.html?src=app",
+  "start_url": "./index.html?src=app&sharecode=ATAMOUH2UX",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
@@ -20,9 +20,9 @@
     { "src": "static/img/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "量级天梯", "short_name": "量级", "url": "./tiers.html", "description": "98 档量级总表" },
-    { "name": "角色档案", "short_name": "角色", "url": "./characters.html", "description": "定级结论与证据原文" },
-    { "name": "衡天体系全文", "short_name": "规则", "url": "./rules.html", "description": "第五版规则原文" },
-    { "name": "材质能量库", "short_name": "材质", "url": "./materials.html", "description": "材质与破坏能量" }
+    { "name": "量级天梯", "short_name": "量级", "url": "./tiers.html?sharecode=ATAMOUH2UX", "description": "98 档量级总表" },
+    { "name": "角色档案", "short_name": "角色", "url": "./characters.html?sharecode=ATAMOUH2UX", "description": "定级结论与证据原文" },
+    { "name": "衡天体系全文", "short_name": "规则", "url": "./rules.html?sharecode=ATAMOUH2UX", "description": "第五版规则原文" },
+    { "name": "材质能量库", "short_name": "材质", "url": "./materials.html?sharecode=ATAMOUH2UX", "description": "材质与破坏能量" }
   ]
 }

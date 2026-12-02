@@ -37,13 +37,23 @@
       navigator.serviceWorker
         .register(swUrl.href, { scope: new URL("./", swUrl).href })
         .then(function (reg) {
+          // 把当前 URL 的 sharecode 告诉 SW：它的内部预缓存请求必须带码，
+          // 否则网关返回「链接不完整」错误页并被当成资源缓存。
+          function tellShare(worker) {
+            var code = new URLSearchParams(location.search).get("sharecode");
+            if (code && worker && worker.postMessage) {
+              worker.postMessage({ type: "pw-share", sharecode: code });
+            }
+          }
           if (reg.active) {
+            tellShare(reg.active);
             precacheCurrentPage(reg.active);
             warmShell(reg.active);
           } else if (reg.installing || reg.waiting) {
             var w = reg.installing || reg.waiting;
             w.addEventListener("statechange", function () {
               if (w.state === "activated") {
+                tellShare(w);
                 precacheCurrentPage(w);
                 warmShell(w);
               }

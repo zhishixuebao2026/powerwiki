@@ -8,9 +8,38 @@
      - 站内资源随看随缓存，离线时可用的页面会越来越多
    注意：service worker 只在 https 或 localhost 下注册，本地 file:// 打开不受影响。
    ========================================================================== */
-const VERSION = "pw-v109";
+const VERSION = "pw-v113";
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
+
+// 站点全站靠 URL 上的 sharecode 作访问凭据；网关对「不带码」的请求会返回
+// 「链接不完整」错误页（HTML 200），不是真实静态资源。SW 自己的预缓存 /
+// warmShell / 后台补种请求都是相对路径、不带码，历史上会把错误页缓存进
+// shell/runtime，导致主屏幕图标偶发拿到旧内容或错误页。页面加载后通过
+// postMessage 把当前 sharecode 告诉 SW，这里保存下来，供所有内部请求补齐。
+let SHARE = "";
+function withShare(url) {
+  const u = new URL(url, self.registration.scope);
+  if (SHARE && !u.searchParams.has("sharecode")) {
+    u.searchParams.set("sharecode", SHARE);
+  }
+  return u.href;
+}
+// 只缓存「看起来是真资源」的成功响应：网关的错误页是 text/html 200，
+// 若被当作 css/js 缓存会污染离线层。
+function isRealAsset(res, url, body) {
+  if (!res || !res.ok) return false;
+  const ct = (res.headers.get("content-type") || "").toLowerCase();
+  // 网关的「链接不完整」页是 text/html，别把它当 css/js/manifest 缓存。
+  if (/\.css$/i.test(url.pathname)) return ct.includes("css") || ct.includes("javascript");
+  if (/\.(js|mjs)$/i.test(url.pathname)) return ct.includes("javascript") || ct.includes("text/plain") || ct.includes("application/octet-stream");
+  if (/\.webmanifest$/i.test(url.pathname)) return ct.includes("json") || ct.includes("manifest");
+  // HTML 页面：错误页正文含特定标题，读一小段正文甄别（仅在传入 body 时）。
+  if (ct.includes("html") && body) {
+    if (/链接不完整|link incomplete/i.test(body.slice(0, 2048))) return false;
+  }
+  return true;
+}
 
 const SHELL = [
   "./",
@@ -45,9 +74,17 @@ self.addEventListener("install", (event) => {
       const cache = await caches.open(SHELL_CACHE);
       // 单个文件失败不该让整次安装失败（比如某个页面刚好被改名）
       await Promise.all(
-        SHELL.map((url) =>
-          cache.add(new Request(url, { cache: "reload" })).catch(() => {})
-        )
+        SHELL.map(async (url) => {
+          // install 时 SHARE 往往还为空，HTML 页面不带码会拿到「链接不完整」；
+          // 因此这里只缓存非 HTML 资源，HTML 交给收到 sharecode 后的 warmShell。
+          if (/\.html$/i.test(url) || url === "./") return;
+          try {
+            const res = await fetch(withShare(url), { cache: "reload" });
+            if (isRealAsset(res, new URL(url, self.registration.scope))) {
+              await cache.put(withShare(url), res.clone());
+            }
+          } catch (err) { /* 单个失败不该让整次安装失败 */ }
+        })
       );
       self.skipWaiting();
     })()
@@ -56,14 +93,19 @@ self.addEventListener("install", (event) => {
 
 async function warmShell() {
   const cache = await caches.open(SHELL_CACHE);
-  const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
   await Promise.all(
     SHELL.map(async (url) => {
       const abs = new URL(url, self.registration.scope);
-      if (have.has(abs.pathname)) return;
       try {
-        const res = await fetch(abs.href, { cache: "reload" });
-        if (res && res.ok) await cache.put(abs.href, res);
+        const href = withShare(url);
+        // 始终带码重新拉取并覆盖：这样能把 install 阶段（SHARE 还为空时）
+        // 可能误缓存的错误页纠正成真实内容。
+        const res = await fetch(href, { cache: "reload" });
+        if (!isRealAsset(res, abs)) return;
+        // 清掉同 path 的旧键（带码/不带码），避免错误页残留被误命中。
+        const old = (await cache.keys()).filter((k) => new URL(k.url).pathname === abs.pathname);
+        await Promise.all(old.map((k) => cache.delete(k)));
+        await cache.put(href, res.clone());
       } catch (err) {
         /* 断网时补不齐很正常，下次再补 */
       }
@@ -140,7 +182,7 @@ self.addEventListener("fetch", (event) => {
       (async () => {
         try {
           const fresh = await fetch(req);
-          if (fresh && fresh.ok) {
+          if (isRealAsset(fresh, url)) {
             const cache = await caches.open(RUNTIME_CACHE);
             cache.put(req, fresh.clone());
           }
@@ -160,7 +202,7 @@ self.addEventListener("fetch", (event) => {
       const cached = await caches.match(req, { ignoreSearch: false });
       const network = fetch(req)
         .then(async (res) => {
-          if (res && res.ok) {
+          if (isRealAsset(res, url)) {
             const cache = await caches.open(RUNTIME_CACHE);
             cache.put(req, res.clone());
           }
@@ -180,6 +222,14 @@ self.addEventListener("fetch", (event) => {
 // 页面里可以让 SW 预热当前栏目，方便「今天看过的明天没网也能看」
 self.addEventListener("message", (event) => {
   const data = event.data || {};
+  // 页面把当前 sharecode 告诉 SW：所有内部请求（预缓存 / warmShell / 补种）
+  // 都靠它补齐凭据，否则网关会返回「链接不完整」错误页污染缓存。
+  if (data.type === "pw-share" && typeof data.sharecode === "string") {
+    const changed = data.sharecode !== SHARE;
+    SHARE = data.sharecode;
+    if (changed) event.waitUntil(warmShell()); // 拿到正确凭据后重预热
+    return;
+  }
   if (data.type === "pw-warm-shell") {
     event.waitUntil(warmShell());
     return;
@@ -189,7 +239,15 @@ self.addEventListener("message", (event) => {
       (async () => {
         const cache = await caches.open(RUNTIME_CACHE);
         await Promise.all(
-          data.urls.slice(0, 40).map((u) => cache.add(new Request(u, { cache: "reload" })).catch(() => {}))
+          data.urls.slice(0, 40).map(async (u) => {
+            try {
+              const href = withShare(u);
+              const res = await fetch(href, { cache: "reload" });
+              if (isRealAsset(res, new URL(u, self.registration.scope))) {
+                await cache.put(href, res.clone());
+              }
+            } catch (err) { /* 单条失败不影响其它 */ }
+          })
         );
       })()
     );

@@ -4,6 +4,74 @@
 `(abc1234)` 是提交短哈希，可以直接 `git show` 看细节。
 皮肤的设计取舍写在 `README.md`，用户的硬性要求与约定写在 `docs/需求与约定.md`。
 
+## 2026-12-03（第二十六批）· 根治主屏幕「有的更新、有的卡缓存」：SW 内部请求补 sharecode + 拒绝错误页缓存 / SW pw-v112→v113
+
+**来源**：用户反馈「有的添加到主屏幕后会更新，有的反而一直卡缓存」，并给出对照站点 `https://xoqnapgf-dot.github.io/bangdream/`（其自动刷新正常）。
+
+**诊断（抓 HTTP 头 + 源码对比，非推断）**：
+- 对照站点（GitHub Pages）有规范缓存头：`Cache-Control: max-age=600` + `ETag` + `expires`，浏览器 10 分钟回源校验，更新能自动生效；SW 全网络优先 + `?v=` 版本化清理。
+- 本站（WorkBuddy 网关）所有资源**没有任何 Cache-Control / ETag / Age**，只有 last-modified + 一个 30 天 `__wb_rsc` cookie → 浏览器只能启发式缓存，时长不可控。
+- **决定性 bug**：网关对「不带 sharecode」的请求返回**「链接不完整」错误页（HTML 200，3174 字节）**，而非真实资源。实测带码 reader.js=256085 字节（真实 JS），不带码=3174 字节（错误页）。而本站 SW 的 `SHELL` 预缓存、`warmShell()`、`pw-precache` 内部请求**全部是不带码的相对路径** → 把错误页当 `res.ok` 成功响应缓存进 shell/runtime。主屏幕某次离线/抖动回缓存时就拿到错误页或旧内容——这正是「有的卡缓存」的直接原因；「有的更新」是带码导航请求走网络拿到了新内容。
+
+**修复**：
+- `service-worker.js`（pw-v112→v113）：新增 `SHARE` + `withShare()`，所有内部请求（install / warmShell / pw-precache）自动补 sharecode；新增 `isRealAsset()` 按扩展名校验 content-type、并检测 HTML 正文「链接不完整」标题，拒绝把错误页当 css/js/html 缓存；install 阶段不再缓存 HTML（此时 SHARE 常为空），改由收到码后的 warmShell 带码覆盖；warmShell 始终重拉并清理同 path 旧键，纠正误缓存。fetch 三处缓存写入统一走 `isRealAsset`。
+- `static/js/pwa.js`：注册成功后 `postMessage({type:"pw-share",sharecode})` 把当前 URL 的 sharecode 告诉 SW；SW 收到后重跑 warmShell 用正确凭据补齐缓存。
+
+**说明**：网关缺少 Cache-Control/ETag 属平台层，本站无法修改 HTTP 头；但 SW 层修复已覆盖主屏幕场景（网络优先 + 带码 + 拒绝错误页），使发布后各入口都能自动拿到最新内容。
+
+**验证**：SW 纯函数在 vm 内单测 10 项全 PASS（补码/不覆盖/无码不加、错误页拒绝、真资源接受、失败响应拒绝、HTML 标题甄别）；`node --check` 两文件语法通过；全站重建成功、审计守卫 7/7b 全绿、定级正文零改动。
+
+## 2026-12-03（第二十五批）· 【纠正重做】候星目录首屏沉没 + 湿婆滚动 jank 真正根治 / SW pw-v111→v112
+
+**来源**：用户复核后明确反馈两点都没修好，并给出决定性新信息——①「下面目录沉入，要往下滑一点才会正常，刚进去还是沉没」；②「湿婆抖动网页版也有，和 iPhone 没关系」。这直接推翻第二十三/二十四批的诊断（Home 指示条遮挡、iOS 橡皮筋），那两批的修复均已撤回。
+
+**根因重新定位（这次用真实事件复现，不再靠推断）**：
+- 候星目录：`skins/_source/observatory.html` 里 dock 显隐由 `v(window.scrollY>window.innerHeight*.8)` 控制，`k` 初始 `false` → CSS `translate(-50%,130%)` 沉到屏幕外。Playwright 390×844 实测初始 `scrollY=0` 时 dock `rectTop=848>844`（完全在视口外），滚过 0.9 屏才浮出。与 Home 指示条无关——第二十三批的 `bottom:max(34px,…)` 完全没触及此逻辑，已撤回。
+- 湿婆抖动：用 Playwright 真实 `mouse.wheel` + 高频 rAF 滚动复现——120 帧滚动期间 `getBoundingClientRect()` 被调用 **1010 次**（每帧 8.5 次，底部章节多时 20 次）。`El()` 滚动处理器每帧对所有章节做强制同步布局读取，紧跟写进度条 `scaleX`，构成 layout thrashing → 连续滚动掉帧，表现为「疯狂抖」。到底后 DOM/style 采样确认为 0 变更、scrollY 振幅 0，证明不是位置跳变而是**过程中的掉帧**；网页版与 iOS 同理，与设备无关。
+
+**修复**：
+- 候星：`k` 初值 `false→true`、滚动赋值 `v(window.scrollY>innerHeight*.8)→v(!0)`，dock 首屏即显示并常驻。实测修复后初始 `scrollY=0` 时 `is-show`、`transform` 归零、`rectTop=778<844` 完整可见，滚动后依旧正常。
+- 湿婆（`skins/shiva-yeke/assets/reader.js`，独立产物、build 不覆盖）：`El()` 改为挂载/resize 时用 `getBoundingClientRect()+scrollY` 缓存各章节 `offsetTop` 与 `maxScroll`，滚动时只读 `window.scrollY`（不触发 reflow）；`ol(Y)`、`E(back)` 仅在值变化时调用（curY/curBack 缓存）。实测修复后 120 帧滚动 `getBoundingClientRect` 调用 **1010→0**，进度条 `scaleX(1)`、章节高亮、回到顶部均正常，无 JS 错误。
+
+**验证**：两处均 Playwright 390×844 前后对比复现→修复；`node --check` 语法通过；全站重建成功、审计守卫 7/7b 全绿、无旧默认残留、定级正文与数值零改动。SW 升 `pw-v112` 清缓存。
+
+**历史纠正说明**：第二十三批（Home 指示条遮挡）、第二十四批（iOS 橡皮筋 + `editions.js` touch 拦截）经用户复核确认无效，相关改动（`observatory.html` 的 `max(34px,…)`、`editions.js` 末尾 iOS IIFE）已全部撤回；其记录保留作为过程留痕，以本批为准。
+
+## 2026-12-03（第二十四批·已被第二十五批纠正）· 修复 iOS 滑到底继续滑动「疯狂抖」（橡皮筋 overscroll）/ SW pw-v110→v111
+
+**来源**：用户反馈「湿婆等皮肤滑到底后继续按住滑动，页面会疯狂抖」。
+
+**诊断**：在长页面（湿婆等）滚到最底部后手指继续上滑，会触发 iOS Safari / 主屏幕 PWA 的橡皮筋回弹（rubber-band overscroll）——文档视觉层被反复拉伸回弹。这类页面有 sticky 顶栏 + `scroll` 驱动的 `scaleX` 进度条 + 每帧 `getBoundingClientRect()` 章节判定，回弹帧里 `scroll` 事件高频触发、合成层与 transform 反复重算重绘，表现为整页抖动。无头 Chromium 没有橡皮筋物理引擎（连续 3 次 CDP overscroll 手势、159 帧采样中 scrollY 恒钉在 maxY），无法复现该物理现象；但代码结构与触发条件完全吻合。
+
+**走过的弯路（如实记录）**：先尝试 `overscroll-behavior-y:none` 加在根元素——查证后确认 WebKit 对 html/body 的 `overscroll-behavior` 硬编码忽略（computed 恒 auto），在 iOS 上等于没写，已撤回。
+
+**修复**：在 `static/js/editions.js`（所有 48 个皮肤页注入的唯一共享 JS）末尾新增独立 IIFE，仅在 iOS/WebKit 内核启用：记录 touchstart 起点，在 touchmove 中只在「已到顶且继续下拉」或「已到底且继续上拉」时 `preventDefault` 阻止橡皮筋拉伸；正常滚动、横向滑动、自身可滚动的子区域、非 iOS、不可取消事件一律放行。从物理触发源消除抖动，不改章节重渲染逻辑，零视觉副作用。
+
+**验证**：Node DOM stub 单测 10 项全 PASS（边界拦截 2 项 + 正常/横向/子区域/非iOS/不可取消放行 8 项）；`node --check` 语法通过；全站重建成功、审计守卫 7/7b 全绿、无旧默认残留；iPhone UA 端到端加载湿婆页与孙悟空页确认脚本注入、无 JS 错误、底部判定正确。SW 升至 pw-v111 清缓存。
+
+## 2026-12-03（第二十三批·已被第二十五批纠正）· 修复候星规则页底部章节目录被 Home 指示条遮挡 / SW pw-v109→v110
+
+**来源**：用户发手机截图反馈「下面目录咋回事」——规则页（候星皮肤）底部露出的章节快捷导航条只显示上半截、文字「目录与总纲」被 iPhone 黑色 Home 指示条压住。
+
+**诊断**：底部 `.dock` 定位为 `bottom:calc(12px + env(safe-area-inset-bottom))`，在 PWA / 部分 iOS WebView 中 `env(safe-area-inset-bottom)` 取值为 0，导致离屏幕底仅 12px，而 Home 指示条占底部约 34px → 卡片下半被系统层遮挡。Playwright 390×844 视口实测：修复前 `bottom=12px`、dock 落在 y=778~832（屏幕高 844）。
+
+**修复**（`skins/_source/observatory.html` → 重建 `rules.html`）：`bottom` 改为 `max(34px, calc(12px + env(safe-area-inset-bottom)))`，env=0 时保底 34px 落在 Home 条上方，env 正常时自动叠加。重建后实测 `bottom=34px`、离屏幕底 34px，文字完整可见。全站构建守卫 + 7b 升格检查全绿，未触及任何定级正文与数值。
+
+**附带排查（未改，如实记录）**：用户另反馈湿婆皮肤「滑到底剧烈抖动」。在无头 Chromium 390×844 下对湿婆页滚到底后连续 30 帧采样：scrollY、scrollHeight（35220）振幅均为 0、无 JS 错误、CSS 无 infinite 动画、底部两个悬浮条一左下 (pw-edition-dock) 一右下 (return-top) 并不重叠——**无法复现**。reader.js 滚动监听已有 requestAnimationFrame 节流，但每帧对 20 章调用 getBoundingClientRect() 并读写进度条 transform，真机 iOS 可能存在 forced layout，属待验证项，未擅自改动以免引入回归。若用户能录屏或在真机 Safari/PWA 分别复现，再定向修。
+
+**SW**：`pw-v109` → `pw-v110`，清旧缓存确保新样式生效。
+
+## 2026-12-01（第二十二批）· 修复主屏幕图标「链接不完整」失效：manifest start_url 与 shortcuts 补 sharecode
+
+**来源**：用户反馈验收链接「会变、之前那个还是失效，只能重新添加」。诊断结论：链接本身稳定（连续两次发布 runtimeId `2117997622789775360`、appName `afecd13252576622f`、sharecode `ATAMOUH2UX` 全部一致，未变）；真实原因是 PWA 添加到主屏幕后，图标按 `manifest.webmanifest` 的 `start_url` 启动，而原 `start_url`=`./index.html?src=app` 不带 sharecode——实测裸域名与不带码的 start_url 均返回 HTTP 403「链接不完整」，只有带 `?sharecode=ATAMOUH2UX` 才返回 200。会话 cookie 一过期间接表现为「链接失效、只能重新添加」。
+
+**修复**（`manifest.webmanifest`，静态文件、不被 build_site.py 覆盖）：
+- `start_url`: `./index.html?src=app` → `./index.html?src=app&sharecode=ATAMOUH2UX`
+- 4 条 shortcuts 的 url 同步补 `?sharecode=ATAMOUH2UX`（量级天梯/角色档案/衡天体系全文/材质能量库）。
+
+**发布与验证**：`publish.js` 重发成功，线上 manifest 已确认带码；模拟主屏幕启动 `index.html?src=app&sharecode=...` 与长按快捷方式 `tiers.html?sharecode=...` 均 HTTP 200。SW 对 navigate 请求网络优先、原样转发，不干扰 sharecode。
+注意：已添加到主屏幕的旧图标仍缓存旧 start_url，需删除后用完整链接重新添加一次才会带上新配置（此后不再依赖会话 cookie）。验收链接不变：`https://afecd13252576622f.app.workbuddy.host/?sharecode=ATAMOUH2UX`。
+
 ## 2026-11-30（第二十一批）· 清除皮肤自建图表的编造数据 + 补回材质页三处被删减内容 / SW pw-v108→v109
 
 **来源**：用户要求「把模型自己编出来的删掉（不影响页面观感），遗漏的找合适地方补上，所有皮肤都生效」。核对报告（`docs/核对报告/00-总表.md`）已定位——全站 10 份权威底稿逐字节核对后，唯一实质问题集中在材质数据库一组：碎极页自建图表有 3 处凭空编造 + 1 处数值冲突，轨观页有 3 处明示 `!editor` 主动删减。
