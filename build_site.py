@@ -2817,6 +2817,42 @@ def build_search_page() -> str:
     """
     return render_shell(title="全站搜索", page_id="search", active_nav="search", body_html=body, root_prefix="./")
 
+
+def build_404_page() -> str:
+    """站内 404 页：GitHub Pages 对任何深度错误地址都返回它，
+    所以所有 CSS/JS/链接必须用 /powerwiki/ 开头的绝对路径，不能用相对路径。"""
+    base = "/powerwiki/"
+    links = [
+        (base + "index.html", "返回首页", "查量级、看角色、读原文"),
+        (base + "tiers.html", "量级天梯", "98 档量级总表"),
+        (base + "characters.html", "角色档案", "定级结论与证据原文"),
+        (base + "search.html", "全站检索", "按关键词查找站内内容"),
+    ]
+    cards = "".join(
+        f'<a class="portal-card" href="{href}"><span class="portal-title">{label}</span>'
+        f'<span class="portal-sub">{sub}</span></a>'
+        for href, label, sub in links
+    )
+    body = f"""
+    <div class="container">
+      <header class="page-header">
+        <div class="page-header-body">
+          <div class="page-title-row">
+            <div><span class="section-kicker">404 · Not Found</span>
+              <h1 class="page-title">这个页面不存在</h1>
+              <p class="page-desc">地址可能已变更或没有这个页面。可以从下面几个入口继续。</p></div>
+          </div>
+        </div>
+      </header>
+      <div class="portal-grid">{cards}</div>
+    </div>
+    """
+    return render_shell(
+        title="页面不存在", page_id="404", active_nav="",
+        body_html=body, root_prefix=base,
+    )
+
+
 def build_search_index_bundle(
     *,
     tiers_payload: Dict[str, Any],
@@ -4172,6 +4208,8 @@ def main() -> None:
     char_doc_sections = build_character_detail_pages(all_chars, tiers, groups, rules_title_to_id)
 
     (ROOT / "search.html").write_text(build_search_page(), encoding="utf-8")
+    # 站内 404 页：GitHub Pages 任何深度错误地址都返回它，内部一律绝对路径。
+    (ROOT / "404.html").write_text(build_404_page(), encoding="utf-8")
 
     JS_OUT_DIR.mkdir(parents=True, exist_ok=True)
     bundle_js = build_search_index_bundle(
