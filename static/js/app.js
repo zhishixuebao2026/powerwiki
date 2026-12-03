@@ -1111,12 +1111,16 @@ function renderCard(t) {
     if (indexLoadPromise) return indexLoadPromise;
     const src = window.__PW_INDEX_SRC__;
     if (!src) return Promise.resolve();
-    indexLoadPromise = new Promise((resolve) => {
+    indexLoadPromise = new Promise((resolve, reject) => {
       const tag = document.createElement("script");
       tag.src = src;
       tag.async = true;
       tag.onload = resolve;
-      tag.onerror = resolve;
+      tag.onerror = () => {
+        tag.remove();
+        indexLoadPromise = null;          // 下次打开检索时重新加载
+        reject(new Error("索引未载入"));
+      };
       document.head.appendChild(tag);
     });
     return indexLoadPromise;
@@ -1219,6 +1223,7 @@ function renderCard(t) {
     }
 
     function renderHits() {
+      if (!window.__POWERWIKI_INDEX__) return;   // 索引未到时不要显示"未找到"
       const q = input.value;
       const hits = runSearchQuery(q, activeTab).slice(0, 30);
       focusedIdx = 0;
@@ -1255,7 +1260,9 @@ function renderCard(t) {
       /* 索引还没到就先给个占位，加载完再渲染，弹窗本身不等待 */
       if (!window.__POWERWIKI_INDEX__) {
         body.innerHTML = '<div class="search-modal-empty">正在载入索引…</div>';
-        ensureSearchData().then(renderHits);
+        ensureSearchData().then(renderHits).catch(() => {
+          body.innerHTML = '<div class="search-modal-empty">检索索引没有载入，请检查网络后重新打开检索。</div>';
+        });
       } else {
         renderHits();
       }
