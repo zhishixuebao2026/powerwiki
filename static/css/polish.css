@@ -700,3 +700,6 @@ select:focus-visible {
   }
   .home-dossiers-more:hover, .home-dossiers-more:focus-visible { border-color: #c9a25c; }
 }
+
+/* 角色卡小字统一不低于 12px，避免小于可读下限 */
+.char-tier-line .mono, .char-foot span { font-size: 12px; }
