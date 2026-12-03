@@ -456,7 +456,7 @@ select:focus-visible {
    20. 量级分组胶囊：浅色主题下把分组色压深一档，压在图片上也读得清
    -------------------------------------------------------------------------- */
 [data-theme="light"] .tier-group-pill {
-  color: color-mix(in srgb, var(--tier-group-accent, var(--accent)) 74%, #16211c);
+  color: color-mix(in srgb, var(--tier-group-accent, var(--accent)) 55%, #16211c);
   border-color: color-mix(in srgb, var(--tier-group-border, var(--border-default)) 80%, transparent);
 }
 
@@ -596,4 +596,25 @@ select:focus-visible {
 @media (max-width: 640px) {
   .control-cluster, #char-series-select { min-width: 0; max-width: 100%; }
   #char-series-select { width: 100%; text-overflow: ellipsis; }
+}
+
+/* 亮色主题：承载数据的彩色小字压深到 4.5:1 以上，色相不变 */
+[data-theme="light"] { --text-muted: #5f6b63; }
+[data-theme="light"] #group-g-micro-building .tier-energy, [data-theme="light"] #group-g-micro-building .group-sub { color: #a15725; }
+[data-theme="light"] #group-g-urban-surface .tier-energy, [data-theme="light"] #group-g-urban-surface .group-sub { color: #516e88; }
+[data-theme="light"] #group-g-planetary-stellar .tier-energy, [data-theme="light"] #group-g-planetary-stellar .group-sub { color: #8a641b; }
+[data-theme="light"] #group-transition-a .tier-energy, [data-theme="light"] #group-transition-a .group-sub,
+[data-theme="light"] #group-transition-b .tier-energy, [data-theme="light"] #group-transition-b .group-sub { color: #5d6c85; }
+[data-theme="light"] #group-coverage-sys .tier-energy, [data-theme="light"] #group-coverage-sys .group-sub { color: #2c766a; }
+[data-theme="light"] #group-coverage-deep .tier-energy, [data-theme="light"] #group-coverage-deep .group-sub { color: #3d66c7; }
+[data-theme="light"] #group-fgh .tier-energy, [data-theme="light"] #group-fgh .group-sub,
+[data-theme="light"] #group-fgh .tier-card .tier-badge { color: #7655ce; }
+[data-theme="light"] #group-beyond .tier-energy, [data-theme="light"] #group-beyond .group-sub,
+[data-theme="light"] #group-beyond .tier-card .tier-badge { color: #c03850; }
+[data-theme="light"] #group-unranked .tier-energy, [data-theme="light"] #group-unranked .group-sub { color: #646b78; }
+[data-theme="light"] .tier-char-count, [data-theme="light"] .tier-seq { color: #56635b; }
+[data-theme="light"] .tier-detail-stack .spec-card:first-child .spec-label,
+[data-theme="light"] .tier-detail-stack .spec-card:first-child .spec-val.accent,
+[data-theme="light"] .tier-detail-stack .tier-badge.gold {
+  color: color-mix(in oklab, var(--tier-group-accent) 55%, #10140f);
 }
