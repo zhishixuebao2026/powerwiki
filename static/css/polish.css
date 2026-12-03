@@ -639,3 +639,6 @@ select:focus-visible {
 
 /* 天梯视图能量单位 J 不折行 */
 .ladder-row .tier-energy { white-space: nowrap; }
+
+/* 首页导语均衡换行，消除末行孤字 */
+.hero-desc { text-wrap: balance; }
