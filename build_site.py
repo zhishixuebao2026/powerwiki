@@ -1806,8 +1806,14 @@ def build_home_page(
     if all_chars:
         # 首页精选按主档量级从小到大排列后均匀抽 8 位（第 0/4/8/12/16/20/24/28 位），
         # 覆盖从低量级到论天的整个跨度，而不是总取量级最低的 8 位（方案 A）。
+        # 先排除量级待定（unranked）角色，否则它会因 order=999 排到末尾、
+        # 挤掉本应是量级最高的那一位，导致最后一位不是最高量级。
+        featured_candidates = [
+            c for c in all_chars
+            if not tier_by_slug.get(c.get("tier_slug", ""), {}).get("unranked", False)
+        ]
         featured_pool = sorted(
-            all_chars,
+            featured_candidates,
             key=lambda c: (
                 tier_by_slug.get(c.get("tier_slug", ""), {}).get("order", 999),
                 c.get("pinyin") or c.get("name") or "",
