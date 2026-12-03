@@ -665,7 +665,7 @@ select:focus-visible {
 .home-scale-track { display: flex; gap: 3px; min-height: 46px; }
 .home-scale-seg {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2px; min-width: 0; flex-basis: 0; padding: 6px 4px; border-radius: 6px;
+  gap: 2px; min-width: max-content; flex-basis: 0; padding: 6px 10px; border-radius: 6px;
   text-decoration: none; color: #fdfaf3; background: var(--seg-color, #556);
   transition: transform .18s ease, filter .18s ease;
 }
@@ -674,7 +674,7 @@ select:focus-visible {
   font-size: 12px; font-weight: 600; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis; max-width: 100%;
 }
-.home-scale-count { font-size: 11px; opacity: .85; }
+.home-scale-count { font-size: 12px; opacity: .85; }
 .home-scale-seg.scale-micro { --seg-color: #516e88; }
 .home-scale-seg.scale-stellar { --seg-color: #8a641b; }
 .home-scale-seg.scale-transition { --seg-color: #5d6c85; }
@@ -684,7 +684,7 @@ select:focus-visible {
 .home-scale-seg.scale-unranked { --seg-color: #646b78; }
 @media (max-width: 640px) {
   .home-scale-track { overflow-x: auto; min-height: 52px; }
-  .home-scale-seg { flex: 0 0 auto; min-width: 96px; }
+  .home-scale-seg { flex: 0 0 auto; min-width: max-content; padding: 6px 14px; }
 }
 
 /* 手机首页：精选角色只显示前 4 张，其余用「查看全部」按钮引导 */
