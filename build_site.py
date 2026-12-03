@@ -1754,7 +1754,11 @@ def render_char_card_html(c: Dict[str, Any], tier_by_slug: Dict[str, Dict[str, A
     t_code = t["code"] if t else "待定"
     t_name = t["name"] if t else "待定"
     t_order = f"#{t['order']:02d}" if t and not t.get("unranked") else "待定"
-    img_src = resolve_rel_asset(c.get("image_url", ""), href_prefix)
+    card_src = c.get("image_url", "")
+    if card_src:
+        # 角色卡用 800px 宽的小图，详情页页头仍用原图
+        card_src = re.sub(r"[^/]+$", "card-800.webp", card_src)
+    img_src = resolve_rel_asset(card_src, href_prefix)
     origin_text = esc(c.get("series") or "未知出处")
     updated = esc(c.get("doc_date") or "已归档")
     tier_line = f'<div class="char-tier-line"><span>{esc(t_name)}</span><span class="mono">{t_order}</span></div>'
@@ -1765,7 +1769,7 @@ def render_char_card_html(c: Dict[str, Any], tier_by_slug: Dict[str, Dict[str, A
         shape = c.get("image_shape") or "portrait"
         if shape not in {"landscape", "square", "portrait"}:
             shape = "portrait"
-        size_attrs = f' width="{int(c["image_w"])}" height="{int(c["image_h"])}"' if c.get("image_w") and c.get("image_h") else ""
+        size_attrs = ' width="800" height="450"'
         return f"""
     <a class="char-card has-media media-top char-card-{esc(c['slug'])}" data-character="{esc(c['slug'])}" href="{href_prefix}character/{esc(c['slug'])}.html">
       <div class="char-card-media is-{shape}" data-art-label="{esc(c.get('pinyin') or c['slug']).upper()}">

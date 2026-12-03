@@ -908,8 +908,9 @@ function renderCard(t) {
       if (c.image_url) {
         const rawShape = c.image_shape || "portrait";
         const shape = ["landscape", "square", "portrait"].includes(rawShape) ? rawShape : "portrait";
-        const imageUrl = resolveUrl(c.image_url);
-        const sizeAttrs = c.image_w && c.image_h ? ` width="${Number(c.image_w)}" height="${Number(c.image_h)}"` : "";
+        const cardUrl = c.image_url.replace(/[^/]+$/, "card-800.webp");
+        const imageUrl = resolveUrl(cardUrl);
+        const sizeAttrs = ' width="800" height="450"';
         return `
         <a class="char-card has-media media-top char-card-${escapeHTML(c.slug)}" href="${resolveUrl("character/" + c.slug + ".html")}">
           <div class="char-card-media is-${shape}" data-art-label="${escapeHTML((c.pinyin || c.slug).toUpperCase())}"><span class="char-card-ambience" aria-hidden="true" style="background-image:url('${escapeHTML(imageUrl)}')"></span><img class="char-card-img" src="${escapeHTML(imageUrl)}" alt="${escapeHTML(c.name)}"${sizeAttrs} loading="lazy"></div>
