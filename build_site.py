@@ -4177,7 +4177,12 @@ def inject_browse_memory() -> int:
         if not sep:
             continue
         rel_dir = str(p.parent.relative_to(ROOT)).replace("\\", "/")
-        href = _rel_from("" if rel_dir == "." else rel_dir, target)
+        if p.name == "404.html":
+            # 404 会在任意深层错误地址上被展示，相对路径会指向不存在的目录，
+            # 必须用站点根绝对路径，保证任何深度下都能加载阅读进度脚本。
+            href = "/powerwiki/" + target
+        else:
+            href = _rel_from("" if rel_dir == "." else rel_dir, target)
         p.write_text(head + f'<script src="{href}" defer></script>\n' + sep + tail, encoding="utf-8")
         done += 1
     print(f"[browse] 阅读进度记忆注入 {done} 个页面")
