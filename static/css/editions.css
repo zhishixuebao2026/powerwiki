@@ -505,3 +505,8 @@ html[data-pw-edition] .aurora {
 [data-theme="dark"] .pw-edition-foot-home:hover {
   color: #e6dcc4;
 }
+
+/* 打印时不输出切换器 */
+@media print {
+  .pw-edition-dock { display: none !important; }
+}
