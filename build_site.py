@@ -1630,7 +1630,7 @@ def render_shell(
       </div>
       <div class="drawer-group">
         <div class="drawer-group-label">快捷导航</div>
-        {drawer_doc("home", "index.html", "返回首页总览")}
+        {drawer_doc("home", "index.html", "返回首页总览") if active_nav != "home" else ""}
         {drawer_doc("search", "search.html", "全站即时检索")}
       </div>
     </div>
