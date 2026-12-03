@@ -655,3 +655,34 @@ select:focus-visible {
 @media (max-width: 640px) {
   .section-header .text-link, .breadcrumbs a { display: inline-block; padding-block: 10px; }
 }
+
+/* 首页量级带：从昆虫到无限的全链区间尺 */
+.home-scale-band { margin: 18px 0 4px; }
+.home-scale-caption {
+  display: block; font-size: 12px; color: var(--text-muted);
+  letter-spacing: .06em; margin-bottom: 8px;
+}
+.home-scale-track { display: flex; gap: 3px; min-height: 46px; }
+.home-scale-seg {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-width: 0; flex-basis: 0; padding: 6px 4px; border-radius: 6px;
+  text-decoration: none; color: #fdfaf3; background: var(--seg-color, #556);
+  transition: transform .18s ease, filter .18s ease;
+}
+.home-scale-seg:hover, .home-scale-seg:focus-visible { transform: translateY(-2px); filter: brightness(1.12); }
+.home-scale-label {
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.home-scale-count { font-size: 11px; opacity: .85; }
+.home-scale-seg.scale-micro { --seg-color: #516e88; }
+.home-scale-seg.scale-stellar { --seg-color: #8a641b; }
+.home-scale-seg.scale-transition { --seg-color: #5d6c85; }
+.home-scale-seg.scale-cosmic { --seg-color: #2c766a; }
+.home-scale-seg.scale-fgh { --seg-color: #7655ce; }
+.home-scale-seg.scale-beyond { --seg-color: #c03850; }
+.home-scale-seg.scale-unranked { --seg-color: #646b78; }
+@media (max-width: 640px) {
+  .home-scale-track { overflow-x: auto; min-height: 52px; }
+  .home-scale-seg { flex: 0 0 auto; min-width: 96px; }
+}

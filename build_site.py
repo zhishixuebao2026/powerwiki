@@ -1831,6 +1831,30 @@ def build_home_page(
         <div class="char-grid">{"".join(featured_cards)}</div>
       </section>"""
 
+    # 首页量级带：7 段，宽度按各区间档数比例，点段跳到量级天梯对应区间。
+    # 段名与颜色用意象短名，seg 值与 app.js 的 validSegs 对齐。
+    scale_defs = [
+        ("terrestrial", "个体—地表", "micro"),
+        ("stellar", "行星—恒星", "stellar"),
+        ("transition", "过渡", "transition"),
+        ("cosmic", "恒星系—宇宙", "cosmic"),
+        ("fgh", "广义无限", "fgh"),
+        ("beyond", "论外—论天", "beyond"),
+        ("unranked", "待定", "unranked"),
+    ]
+    seg_count = {}
+    for t in tiers:
+        d = t.get("domain", "unranked")
+        seg_count[d] = seg_count.get(d, 0) + 1
+    home_scale_segments = "".join(
+        f'<a class="home-scale-seg scale-{color}" href="tiers.html?seg={seg}" '
+        f'style="flex-grow:{seg_count.get(seg, 1)}" '
+        f'title="{label} · {seg_count.get(seg, 0)} 档，点击进入">'
+        f'<span class="home-scale-label">{label}</span>'
+        f'<span class="home-scale-count mono">{seg_count.get(seg, 0)}</span></a>'
+        for seg, label, color in scale_defs
+    )
+
     body = f"""
     <div class="container home-stack">
       <section class="hero-banner" aria-labelledby="home-title">
@@ -1853,6 +1877,13 @@ def build_home_page(
         <a class="home-stat" href="characters.html"><strong class="mono">{len(all_chars)}</strong><span>角色档案</span></a>
         <a class="home-stat" href="rules.html"><strong class="mono">V6</strong><span>当前规则版本</span></a>
       </div>
+
+      <nav class="home-scale-band" aria-label="全链量级区间，点击进入量级天梯对应区间">
+        <span class="home-scale-caption">从昆虫到无限 · 全链量级尺</span>
+        <div class="home-scale-track">
+          {home_scale_segments}
+        </div>
+      </nav>
 
       <section class="section-block" aria-labelledby="start-title">
         <div class="section-header">
