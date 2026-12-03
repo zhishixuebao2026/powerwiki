@@ -234,15 +234,15 @@
 }
 
 .pw-edition-title {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #17181a;
 }
 
 .pw-edition-sub {
-  font-size: 10px;
-  color: #8a8a86;
+  font-size: 12px;
+  color: #62655f;
   letter-spacing: 0.02em;
 }
 
@@ -316,7 +316,7 @@
   border-radius: 999px;
   background: #17181a;
   color: #fff;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -327,9 +327,9 @@
 }
 
 .pw-edition-note {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
-  color: #76766f;
+  color: #62655f;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -343,8 +343,8 @@
   padding: 8px 4px 0;
   margin-top: 7px;
   border-top: 1px solid rgba(0, 0, 0, 0.07);
-  font-size: 9.5px;
-  color: #9a9a94;
+  font-size: 12px;
+  color: #62655f;
   line-height: 1.5;
 }
 
@@ -357,7 +357,7 @@
   border-radius: 999px;
   border: 1px solid rgba(0, 0, 0, 0.12);
   color: #17181a;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.14s ease, background-color 0.14s ease;
@@ -371,9 +371,9 @@
 /* 主站首页降为次要入口：从皮肤版式退出去，先给「回角色 / 规则 / 材质页」让位 */
 .pw-edition-foot-home {
   align-self: flex-start;
-  padding: 2px 3px;
-  font-size: 10px;
-  color: #8a8a84;
+  padding: 8px 3px;
+  font-size: 12px;
+  color: #62655f;
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
@@ -384,8 +384,8 @@
 }
 
 .pw-edition-foot-note {
-  font-size: 9px;
-  color: #a3a39d;
+  font-size: 12px;
+  color: #62655f;
 }
 
 @media (max-width: 720px) {
