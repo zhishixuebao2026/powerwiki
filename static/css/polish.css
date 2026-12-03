@@ -591,3 +591,9 @@ select:focus-visible {
 
 /* 量级卡：不再先铺同组共用的底图，等各档自己的图 */
 .tier-card-art { background-image: none; }
+
+/* 角色档案：手机上作品下拉框不再被长作品名撑出屏幕 */
+@media (max-width: 640px) {
+  .control-cluster, #char-series-select { min-width: 0; max-width: 100%; }
+  #char-series-select { width: 100%; text-overflow: ellipsis; }
+}
