@@ -2110,7 +2110,7 @@ def build_tier_detail_pages(
                     <span class="count-badge mono">{order_badge}</span>
                     <span class="tag-pill tier-group-pill"><span class="tier-group-mark" aria-hidden="true"></span>{esc(g.get('short_title') or g['title'])}</span>
                   </div>
-                  <h1 class="page-title">{esc(t['name'])} · {esc(t['family'])}系</h1>
+                  <h1 class="page-title">{esc(t['family']) + '系' if t['family'].split('（')[0] == t['name'] else esc(t['name']) + ' · ' + esc(t['family']) + '系'}</h1>
                   <p class="page-desc">{esc(t.get('notes', ''))}</p>
                 </div>
                 <a class="btn btn-secondary btn-sm" href="{rule_href}">
