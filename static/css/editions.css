@@ -253,7 +253,7 @@
 
 .pw-edition-card {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   gap: 10px;
   align-items: center;
   padding: 6px;
