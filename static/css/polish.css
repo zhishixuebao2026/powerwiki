@@ -618,3 +618,9 @@ select:focus-visible {
 [data-theme="light"] .tier-detail-stack .tier-badge.gold {
   color: color-mix(in oklab, var(--tier-group-accent) 55%, #10140f);
 }
+
+/* 承载信息的小字不低于 12px；纯装饰的英文副标题放到 10px */
+.brand-subtitle { font-size: 10px; }
+.tier-badge, .tier-seq, .tier-char-count, .group-sub, .card-link-hint,
+.section-kicker, .portal-num, .hub-kicker-badge, .search-hit-type,
+.spec-label, .pager-dir, .tag-pill, .kbd-hint { font-size: 12px; }
