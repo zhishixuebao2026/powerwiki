@@ -691,12 +691,12 @@ function renderCard(t) {
           const orderText = t.unranked ? "—" : `#${String(t.order).padStart(2, "0")}`;
           return `
           <tr>
-            <td class="mono">${orderText}</td>
-            <td><a href="${resolveUrl("tier/" + t.slug + ".html")}" class="tier-badge mono">⊙ ${escapeHTML(t.code)}</a></td>
-            <td><a href="${resolveUrl("tier/" + t.slug + ".html")}" class="table-primary-link">${escapeHTML(t.name)}</a></td>
-            <td class="tier-energy mono">${escapeHTML(t.energy)}</td>
-            <td>${escapeHTML(t.scale)}</td>
-            <td>${escapeHTML(t.model)}</td>
+            <td class="mono" data-label="序位">${orderText}</td>
+            <td data-label="衡天代字"><a href="${resolveUrl("tier/" + t.slug + ".html")}" class="tier-badge mono">⊙ ${escapeHTML(t.code)}</a></td>
+            <td data-label="量级名称"><a href="${resolveUrl("tier/" + t.slug + ".html")}" class="table-primary-link">${escapeHTML(t.name)}</a></td>
+            <td class="tier-energy mono" data-label="能量 / 数学刻度">${escapeHTML(t.energy)}</td>
+            <td data-label="覆盖尺度与典型参照">${escapeHTML(t.scale)}</td>
+            <td data-label="计算模型">${escapeHTML(t.model)}</td>
           </tr>`;
         })
         .join("");
