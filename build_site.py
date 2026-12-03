@@ -1609,7 +1609,7 @@ def render_shell(
   </header>{reading_progress_html}
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="site-drawer" id="site-drawer" aria-label="全站导航抽屉" aria-hidden="true">
+  <aside class="site-drawer" id="site-drawer" role="dialog" aria-modal="true" aria-label="全站导航抽屉" aria-hidden="true">
     <div class="site-drawer-head">
       <a class="brand-link" href="{r}index.html">
         <span class="brand-mark">⊙</span>
@@ -1666,6 +1666,10 @@ def render_shell(
         if (sb) sb.classList.remove('drawer-open');
         drawer.classList.toggle('open');
         sync();
+        if (drawer.classList.contains('open')) {{
+          var first = drawer.querySelector('a, button');
+          if (first) setTimeout(function() {{ if (drawer.classList.contains('open')) first.focus(); }}, 60);
+        }}
       }});
       if (closeBtn) {{ closeBtn.dataset.bound = '1'; closeBtn.addEventListener('click', closeAll); }}
       if (backdrop) {{ backdrop.dataset.bound = '1'; backdrop.addEventListener('click', closeAll); }}

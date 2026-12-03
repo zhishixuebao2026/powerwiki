@@ -178,6 +178,7 @@
         if (sidebarOpen && document.getElementById("dock-toc-btn")) {
           document.getElementById("dock-toc-btn").focus();
         }
+        if (navOpen) document.getElementById("mobile-menu-btn")?.focus();
       }
     });
 
@@ -1217,10 +1218,12 @@ function renderCard(t) {
     if (!backdrop || !input || !body) return;
     let activeTab = "all";
     let focusedIdx = 0;
+    let lastFocus = null;
 
     function closeModal() {
       backdrop.classList.remove("open");
       syncScrollLock();
+      if (lastFocus && lastFocus !== document.body && lastFocus.focus) lastFocus.focus();
     }
 
     function renderHits() {
@@ -1251,6 +1254,7 @@ function renderCard(t) {
     }
 
     function openModal() {
+      lastFocus = document.activeElement;
       const drawer = document.getElementById("site-drawer");
       if (drawer) drawer.classList.remove("open");
       const sidebar = document.getElementById("doc-sidebar");
@@ -1314,7 +1318,9 @@ function renderCard(t) {
         e.preventDefault();
         openModal();
       } else if (e.key === "Escape") {
+        const wasOpen = backdrop.classList.contains("open");
         closeAllDrawersAndModals();
+        if (wasOpen && lastFocus && lastFocus !== document.body && lastFocus.focus) lastFocus.focus();
       }
     });
   }
