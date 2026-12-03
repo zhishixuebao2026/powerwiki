@@ -91,8 +91,7 @@
     if (!el) return;
     var max = maxY(el);
     if (max < MIN_SAVE) return;
-    var y = Math.round(getY(el));
-    if (y <= 0) return;
+    var y = Math.max(0, Math.round(getY(el)));
     var all = readAll();
     all[k] = { p: location.pathname, y: y, r: max ? y / max : 0, at: Date.now() };
     writeAll(all);
