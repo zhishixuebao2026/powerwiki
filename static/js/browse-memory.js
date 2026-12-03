@@ -216,3 +216,28 @@
     if (document.visibilityState === "hidden") save();
   });
 })();
+
+/* PowerWiki：#sec-… 章节链接桥接。
+   量级页、角色页和检索结果链过来的是 #sec-…，各版式自己生成的标题 id 跟它对不上；
+   这里按标题文字找到对应标题再滚过去。页面上真有这个 id 时什么都不做。 */
+(function () {
+  function norm(s) { return String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""); }
+  function jump() {
+    var raw = location.hash.slice(1);
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    if (raw.indexOf("sec-") !== 0 || document.getElementById(raw)) return;
+    var want = norm(raw.slice(4));
+    if (!want || want === "top") return;
+    var tries = 0;
+    (function attempt() {
+      var hs = document.querySelectorAll("h1,h2,h3,h4,h5");
+      var hit = null;
+      for (var i = 0; i < hs.length; i++) { if (norm(hs[i].textContent) === want) { hit = hs[i]; break; } }
+      if (!hit) for (var j = 0; j < hs.length; j++) { if (norm(hs[j].textContent).indexOf(want) === 0) { hit = hs[j]; break; } }
+      if (hit) { hit.style.scrollMarginTop = "88px"; hit.scrollIntoView({ block: "start" }); return; }
+      if (++tries < 40) setTimeout(attempt, 150); /* 标题由脚本渲染，最多等 6 秒 */
+    })();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", jump); else jump();
+  window.addEventListener("hashchange", jump);
+})();
