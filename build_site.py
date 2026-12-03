@@ -1324,8 +1324,6 @@ class VerbatimMarkdownRenderer:
                     f'<th style="text-align:{aligns[idx] if idx < len(aligns) else "left"}">{self.render_inline(h)}</th>'
                     for idx, h in enumerate(headers)
                 )
-                if record_toc:
-                    cur_sec_buf.append(" ".join(headers))
                 tr_list: List[str] = []
                 for r in rows:
                     if len(r) < len(headers):
