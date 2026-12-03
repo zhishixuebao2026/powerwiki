@@ -611,6 +611,17 @@
         segment: state.segment,
         view: state.view
       });
+      // 把筛选状态写回地址栏，方便分享；用 replaceState 不增加历史记录。
+      // 其他参数（如 sharecode）原样保留。
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set("view", state.view);
+        if (state.segment && state.segment !== "all") u.searchParams.set("seg", state.segment);
+        else u.searchParams.delete("seg");
+        if (state.query) u.searchParams.set("q", state.query);
+        else u.searchParams.delete("q");
+        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
     }
 
     function matchesTier(t) {
