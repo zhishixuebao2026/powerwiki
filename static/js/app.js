@@ -618,6 +618,7 @@
       }
       if (!state.query) return true;
       const q = state.query.toLowerCase();
+      if (/^#\d{1,2}$/.test(q)) return !t.unranked && t.order === Number(q.slice(1));
       const hay = [
         t.code,
         t.name,
