@@ -588,3 +588,6 @@ select:focus-visible {
 .char-card.media-top.char-card-wuxianbaoshi .char-card-media.is-landscape::after { color: #d9b24e; }
 .char-card.media-top.char-card-xuezhishaonv .char-card-media::after,
 .char-card.media-top.char-card-xuezhishaonv .char-card-media.is-landscape::after { color: #dce8ff; }
+
+/* 量级卡：不再先铺同组共用的底图，等各档自己的图 */
+.tier-card-art { background-image: none; }
