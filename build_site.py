@@ -3706,6 +3706,18 @@ def build_product_defaults() -> None:
         # is-current 卡，这张卡点了还是回当前页，是旧默认残留（用户 2026-11-29）。
         doc = strip_default_card_from_dock(doc)
 
+        # 默认页就是本角色页：去掉面板底部指向自己的「回××页面」
+        doc = re.sub(
+            r'<a class="pw-edition-foot-home" href="\.\./\.\./character/'
+            + re.escape(slug) + r'\.html">[^<]*</a>',
+            "", doc)
+
+        # 默认页的「当前」卡指向本页，而不是皮肤目录下内容相同的另一个网址
+        doc = re.sub(
+            r'(<a class="pw-edition-card is-current"[^>]*?) href="[^"]*"',
+            r'\1 href="../../character/' + slug + '.html"',
+            doc, count=1)
+
         (CHAR_OUT_DIR / f"{slug}.html").write_text(doc, encoding="utf-8")
         print(f"[{slug}] default page = 「{ed_id}」整页 (产物基底 + base 资源重定向, 去旧默认卡, 无频闪)")
 
