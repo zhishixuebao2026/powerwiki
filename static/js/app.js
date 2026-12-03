@@ -589,7 +589,8 @@
 
     const state = {
       segment: validSegs.includes(initSeg) ? initSeg : "all",
-      view: ["card", "flat", "table"].includes(savedPrefs.view) ? savedPrefs.view : "card",
+      view: ["card", "flat", "table"].includes(params.get("view")) ? params.get("view")
+        : (["card", "flat", "table"].includes(savedPrefs.view) ? savedPrefs.view : "card"),
       query: params.get("q") !== null ? params.get("q") : (savedPrefs.query || "")
     };
 
