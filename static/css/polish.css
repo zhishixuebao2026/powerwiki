@@ -650,3 +650,8 @@ select:focus-visible {
 @media (min-width: 700px) and (max-width: 1179px) {
   .home-dossiers .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 手机可点区域放大到 40px 以上 */
+@media (max-width: 640px) {
+  .section-header .text-link, .breadcrumbs a { display: inline-block; padding-block: 10px; }
+}
