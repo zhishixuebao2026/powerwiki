@@ -1804,14 +1804,20 @@ def build_home_page(
     tier_by_slug = {t["slug"]: t for t in tiers}
     featured_section = ""
     if all_chars:
-        # 首页精选按主档量级从小到大排列（低→高），取前 8 位填满 4×2 网格
-        featured_ordered = sorted(
+        # 首页精选按主档量级从小到大排列后均匀抽 8 位（第 0/4/8/12/16/20/24/28 位），
+        # 覆盖从低量级到论天的整个跨度，而不是总取量级最低的 8 位（方案 A）。
+        featured_pool = sorted(
             all_chars,
             key=lambda c: (
                 tier_by_slug.get(c.get("tier_slug", ""), {}).get("order", 999),
                 c.get("pinyin") or c.get("name") or "",
             ),
-        )[:8]
+        )
+        n = len(featured_pool)
+        pick_at = [round(i * (n - 1) / 7) for i in range(8)]
+        featured_ordered = [featured_pool[i] for i in sorted(set(pick_at))]
+        if len(featured_ordered) < 8:  # 数量不足 29 时兜底取前 8
+            featured_ordered = featured_pool[:8]
         featured_cards = [render_char_card_html(c, tier_by_slug, "") for c in featured_ordered]
         featured_section = f"""
       <section class="section-block home-dossiers">
