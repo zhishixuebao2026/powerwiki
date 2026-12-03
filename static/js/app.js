@@ -1165,7 +1165,7 @@ function renderCard(t) {
     }
 
     results.sort((a, b) => b.score - a.score);
-    return results.slice(0, 60).map((r) => r.item);
+    return results.map((r) => r.item);
   }
 
   function highlightSnippet(text, rawQuery) {
@@ -1331,9 +1331,12 @@ function renderCard(t) {
     function render() {
       typeBtns.forEach((b) => b.classList.toggle("active", b.dataset.pageSearchType === curType));
       const q = input.value;
-      const hits = runSearchQuery(q, curType);
+      const all = runSearchQuery(q, curType);
+      const hits = all.slice(0, 60);
       const countEl = document.getElementById("dedicated-search-count");
-      if (countEl) countEl.textContent = `${hits.length} 条结果`;
+      if (countEl) countEl.textContent = all.length > hits.length
+        ? `共 ${all.length} 条，显示前 ${hits.length} 条`
+        : `${all.length} 条结果`;
 
       if (hits.length === 0) {
         mount.innerHTML = `
