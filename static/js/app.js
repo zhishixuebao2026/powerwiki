@@ -1201,7 +1201,7 @@ function renderCard(t) {
   }
 
   const TYPE_LABELS = {
-    tier: "量级分类",
+    tier: "量级天梯",
     char: "角色档案",
     rules: "衡天第六版",
     materials: "材质能量库"

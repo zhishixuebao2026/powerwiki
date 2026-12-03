@@ -1700,7 +1700,7 @@ def render_shell(
       </div>
       <div class="search-modal-tabs">
         <button type="button" class="chip-btn active" data-search-tab="all">全部结果</button>
-        <button type="button" class="chip-btn" data-search-tab="tier">量级分类 (98)</button>
+        <button type="button" class="chip-btn" data-search-tab="tier">量级天梯 (98)</button>
         <button type="button" class="chip-btn" data-search-tab="char">角色档案</button>
         <button type="button" class="chip-btn" data-search-tab="rules">衡天第六版全文</button>
         <button type="button" class="chip-btn" data-search-tab="materials">材质能量库全文</button>
@@ -2032,7 +2032,7 @@ def build_tier_detail_pages(
             char_list_html = f"""
             <div class="empty-notice">
               <span>当前档位暂无已收录角色档案。</span>
-              <a class="btn btn-secondary btn-sm" href="../characters.html">前往角色分类 →</a>
+              <a class="btn btn-secondary btn-sm" href="../characters.html">前往角色档案 →</a>
             </div>
             """
 
@@ -2086,13 +2086,13 @@ def build_tier_detail_pages(
         body = f"""
         <div class="container detail-stack tier-detail-stack" id="group-{esc(t['group_id'])}" style="{tier_tuning}">
           <div class="subpage-bar">
-            <button type="button" class="back-btn js-smart-back" data-fallback="tiers.html" data-fallback-name="量级分类">
-              {SVGS["arrow_left"]} <span class="js-back-label">返回量级分类</span>
+            <button type="button" class="back-btn js-smart-back" data-fallback="tiers.html" data-fallback-name="量级天梯">
+              {SVGS["arrow_left"]} <span class="js-back-label">返回量级天梯</span>
             </button>
             <nav class="breadcrumbs" aria-label="面包屑">
               <a href="../index.html">首页</a>
               <span>/</span>
-              <a href="../tiers.html">量级分类</a>
+              <a href="../tiers.html">量级天梯</a>
               <span>/</span>
               <span>⊙ {esc(t['code'])} {esc(t['name'])}</span>
             </nav>
@@ -2574,7 +2574,7 @@ def build_character_detail_pages(
             <nav class="breadcrumbs" aria-label="面包屑">
               <a href="../index.html">首页</a>
               <span>/</span>
-              <a href="../characters.html">角色分类</a>
+              <a href="../characters.html">角色档案</a>
               <span>/</span>
               <span>{esc(c['name'])}</span>
             </nav>
