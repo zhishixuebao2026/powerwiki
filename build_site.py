@@ -380,7 +380,7 @@ def edition_launcher_html(page_dir: str, section: str, current_id: Optional[str]
         '<span class="pw-edition-glyph" aria-hidden="true">⊙</span><span class="pw-edition-label">皮肤</span></button>'
         f'<div class="pw-edition-panel" id="pw-edition-panel" data-current-edition="{esc(current)}" hidden>'
         '<div class="pw-edition-head"><span class="pw-edition-title">本页皮肤</span>'
-        f'<span class="pw-edition-sub">同一内容 · {count} 种版式</span></div>'
+        f'<span class="pw-edition-sub">同一内容 · {count} 套皮肤</span></div>'
         f'<div class="pw-edition-list">{"".join(cards)}</div>'
         f'<div class="pw-edition-foot">{back_home}'
         f'<span class="pw-edition-foot-note">{esc(foot_note)}</span></div>'
@@ -398,7 +398,7 @@ def strip_default_card_from_dock(doc: str) -> str:
     第一批（御兔/大圣凌霄/浑天环）因升格皮肤已从登记移除、切换器里没有自己的卡，用
     DEFAULT_ALIAS 把这张卡改名顶上；这批有独立卡，所以直接删除，避免两张同内容卡。
 
-    处理：删卡 + 把「同一内容 · N 种版式」计数减 1；若删后只剩 1 张卡（该角色仅此一套
+    处理：删卡 + 把「同一内容 · N 套皮肤」计数减 1；若删后只剩 1 张卡（该角色仅此一套
     皮肤、无其它可切），把 toggle 与 panel 一并移除，只留 home-btn（返回角色档案入口），
     避免出现"点开只有一张卡"的空切换器。editions.js 对 btn/panel 缺失有容错（boot 早退）。
     """
@@ -412,8 +412,8 @@ def strip_default_card_from_dock(doc: str) -> str:
 
     # 2) 版式计数减 1
     def _dec(m):
-        return f'同一内容 · {max(1, int(m.group(1)) - 1)} 种版式'
-    doc = re.sub(r'同一内容 · (\d+) 种版式', _dec, doc, count=1)
+        return f'同一内容 · {max(1, int(m.group(1)) - 1)} 套皮肤'
+    doc = re.sub(r'同一内容 · (\d+) 套皮肤', _dec, doc, count=1)
 
     # 3) 若只剩 1 张卡，移除切换开关与面板（保留 home-btn 返回入口）
     remain = len(re.findall(r'<a class="pw-edition-card', doc))
