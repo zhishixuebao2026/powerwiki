@@ -642,3 +642,11 @@ select:focus-visible {
 
 /* 首页导语均衡换行，消除末行孤字 */
 .hero-desc { text-wrap: balance; }
+
+/* 首页精选角色：按 build_site.py 的设计排成 4×2，中等宽度 2×4，不留空格 */
+@media (min-width: 1180px) {
+  .home-dossiers .char-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) and (max-width: 1179px) {
+  .home-dossiers .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
