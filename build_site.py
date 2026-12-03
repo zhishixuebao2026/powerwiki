@@ -3893,6 +3893,13 @@ def build_shangdi_default_from_jinian() -> None:
     h2, sep2, t2 = doc.rpartition("</body>")
     doc = h2 + "\n" + nav + sep2 + t2 if sep2 else doc + nav
 
+    # 「打开 Markdown 原文」指向 ./document/source.md，随页发布一份定级原文
+    md_src = DATA_DIR / "docs" / "characters" / "上帝（圣经与基督教教义）衡天定级.md"
+    if md_src.exists():
+        (CHAR_OUT_DIR / "document").mkdir(exist_ok=True)
+        (CHAR_OUT_DIR / "document" / "source.md").write_text(
+            md_src.read_text(encoding="utf-8"), encoding="utf-8")
+
     (CHAR_OUT_DIR / "shangdi.html").write_text(doc, encoding="utf-8")
     print("[shangdi] default page = 「创世纪年」整页 (nav + 返回角色档案 + theme bridge, 无切换器)")
 
