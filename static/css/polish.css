@@ -686,3 +686,17 @@ select:focus-visible {
   .home-scale-track { overflow-x: auto; min-height: 52px; }
   .home-scale-seg { flex: 0 0 auto; min-width: 96px; }
 }
+
+/* 手机首页：精选角色只显示前 4 张，其余用「查看全部」按钮引导 */
+.home-dossiers-more { display: none; }
+@media (max-width: 640px) {
+  .home-dossiers .char-grid > .char-card:nth-child(n+5) { display: none; }
+  .home-dossiers-more {
+    display: block; margin: 16px auto 0; padding: 12px 24px;
+    text-align: center; text-decoration: none;
+    color: var(--text); background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle); border-radius: 999px;
+    font-size: 14px; font-weight: 600; min-height: 44px; line-height: 20px;
+  }
+  .home-dossiers-more:hover, .home-dossiers-more:focus-visible { border-color: #c9a25c; }
+}

@@ -1829,6 +1829,7 @@ def build_home_page(
           <a class="text-link" href="characters.html">查看全部 {len(all_chars)} 位 →</a>
         </div>
         <div class="char-grid">{"".join(featured_cards)}</div>
+        <a class="home-dossiers-more" href="characters.html">查看全部 {len(all_chars)} 位角色 →</a>
       </section>"""
 
     # 首页量级带：7 段，宽度按各区间档数比例，点段跳到量级天梯对应区间。
