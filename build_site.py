@@ -98,6 +98,14 @@ SKIN_STATUS_BAR_MODE: Dict[str, str] = {
     "suzhou-hanke": "default",
     "tongguan-yunchi": "default",
     "suzhou-zhoutian": "default",
+    # 2026-12-08 新增 7 套（128.zip：宙斯/毗湿奴/陆压/毘卢遮那佛×2/无限宝石/莫哲），首屏均亮色
+    "zeus": "default",
+    "vishnu": "default",
+    "luya": "default",
+    "pilu": "default",
+    "pilu-glm": "default",
+    "wuxian-infinity": "default",
+    "mozhe-garden": "default",
 }
 
 
@@ -170,6 +178,8 @@ PROMOTED_CHARACTER_SLUGS = {
     "xiayouzhe", "futan", "guchensha", "luofeng", "tongguan", "zhangyan",
     "jiangwuye", "linfei", "lufasi", "xuezhishaonv", "yog", "baiguang",
     "suzhou", "xingshen", "mozhe", "tianren", "divinity",
+    # 2026-12-08 用户上传 128.zip：4 个新角色的整页定级页升格为默认角色界面。
+    "zeus", "vishnu", "luya", "pilu",
 }
 
 # 第二批升格（5 个）的「皮肤 id → 角色 slug → 产物基底」映射。
@@ -204,6 +214,11 @@ PROMOTED_PRODUCT_DEFAULTS = [
     ("mozhe", "mozhe-mijing"),
     ("tianren", "tianren-register"),
     ("divinity", "divinity-seal"),
+    # 2026-12-08 新增 4 角色（128.zip）。毘卢遮那佛两套：pilu 做默认、pilu-glm 做皮肤。
+    ("zeus", "zeus"),
+    ("vishnu", "vishnu"),
+    ("luya", "luya"),
+    ("pilu", "pilu"),
 ]
 
 

@@ -29,7 +29,11 @@
     "suzhou": "5ae2e6e96787a2579cb16016067c4a9020fb72914316e1dce5f00a0b94cbe0dc",
     "baiguang": "e9e51c25727aef1cfd35303d85db55c9aaf87ced42dd547d2542a68f321cd626",
     "xingshen": "af84c06a98792dbd18757bbde75007fdc7ef19320202118c71fe4d4f451aa218",
-    "aladiya": "87263aa45f100aa7161d1b652bedca5921ab617917de4d3ede6ad13e51e0b40c"
+    "aladiya": "87263aa45f100aa7161d1b652bedca5921ab617917de4d3ede6ad13e51e0b40c",
+    "zeus": "ef182c8a69387d42784d955c170ebc75ef1b9538aae0304dfa47ce85366f2dfa",
+    "vishnu": "b616ed14e413376203b97ec4aa9eccfd5073f1de90e78b08df40bbd7c6abd91b",
+    "luya": "aa3478eda8da288e5d06c513733b0456e45211fef2765baae37c739bb311a464",
+    "pilu": "52b5c545a516f4ff3371d22b8ed149b5b91617280215d3b3b3f67d2c974f4188"
   },
   "character_docs": {
     "data/docs/characters/三世铜棺之主（遮天三部曲）衡天定级.md": "1f96e9bbf44b3e8791d39c95eed16f21b519ecc4ce20be2ee1c3a164f0beb376",
@@ -39,6 +43,7 @@
     "data/docs/characters/天人大圣（走进修仙）衡天定级.md": "31511e8de17af5dcab26379e7737f2b47cf31b1188288ae17a3736d2b316b2a3",
     "data/docs/characters/女娲（中国神话合集）衡天定级.md": "db964515cd4637ada2d5e7fbbe295e95a2207e279c663c71a5f0c0b94acf6c6f",
     "data/docs/characters/孙悟空（西游记）衡天定级.md": "87e0eac52c0c88c2e7e206bb4484fe356033b2569ec831bd4eadffb6f240c555",
+    "data/docs/characters/宙斯（希腊神话合集）衡天定级.md": "d0d24c0c46e8d141cf3290ff4f48b214fd8fccc1751b753b96651f66e36e3aba",
     "data/docs/characters/巨型智慧（自指引擎）衡天定级.md": "2e6933bb0f00970a34189185acba2f874b0f84706353151be0f9e7d6349b93a9",
     "data/docs/characters/弑星者基地（星球大战）衡天定级.md": "f6695f90244b246cebe9d44aecd14ed4dee58a3d6a6321c5de8e58c0c1726029",
     "data/docs/characters/弗坦（诡秘地海）衡天定级（新）.md": "57b0c97df6ce9e3125d97c4a4703fc5f49f68d83eb9691e641ea1e086b7dba1e",
@@ -48,6 +53,8 @@
     "data/docs/characters/无限宝石（漫威漫画）衡天定级.md": "041d5c0463bacd682b88373289a516292e28b719bf8444f465c911c1d32b6e84",
     "data/docs/characters/星神（高天之上）衡天定级.md": "a1721db3a54cfaa05057f10751a9f10ce9824954475cf10d15863add1b158f56",
     "data/docs/characters/林飞（都市之我活了万万年）衡天定级.md": "f565e5280bb047f0c65e0c4f1b7cbe33f660daaff11982aeb7928b6d401741c9",
+    "data/docs/characters/毗湿奴（印度神话合集）衡天定级.md": "4dc90ca346d6c0a7e7ec4cd273e5e03e45b621f116117d66189f48056d370998",
+    "data/docs/characters/毘卢遮那佛（华严经等）衡天定级.md": "44b8780d3fbbcaae22ac405de1c7c6305bf73a95bf122e2c6cabd4ba14e67028",
     "data/docs/characters/江无夜（我就是要横练）衡天定级.md": "26757eab5a0d0681d1d2fdb01e4cca3af9218c584e5ee57468180e6b96367e4a",
     "data/docs/characters/湿婆（印度神话合集）衡天定级.md": "d79d841a53914ad46e44c16129feb39ff323d20b27cf6653def469db023b4fd8",
     "data/docs/characters/犹格·索托斯（克苏鲁神话原作）衡天定级.md": "ac169a06d4f2648677b78347e0052e09fab38703e0af7518ab2ed2bf321ebe05",
@@ -58,6 +65,7 @@
     "data/docs/characters/苏昼（怪物被杀就会死）衡天定级.md": "044e22fc7b55edda8f3a7fb63ecfe39c21d4f54f19332e701a7c8a95bfef7e07",
     "data/docs/characters/莫哲（花园系列）衡天定级.md": "44701f606e119519956999adc8c41f6edb6e2afb8948571e04a79568583b94b9",
     "data/docs/characters/许青（光阴之外）衡天定级.md": "b7f7fb9a5828d56104aba444dd5d8ee1af2f7bc3fc4935c928a756f774a46ee5",
+    "data/docs/characters/陆压（西游往生录）衡天定级.md": "68f40ae99815667f7ef51f34b9981a417fecb91e3660527d560e63abfe24b336",
     "data/docs/characters/雪之少女（绘之翼）衡天定级.md": "72f5f531a074bd48eaf15dfa710ea4cfbc54f7c54ba030092c6a00c3a18f94fc",
     "data/docs/characters/露法斯·玛法尔（野生的最终BOSS出现了）衡天定级.md": "18fec8aed939e2013f41adfafa1e4f2fa4cb723ae98ad718abdefca8f1648317",
     "data/docs/characters/魔术王·阿拉迪亚（自灯笼）衡天定级.md": "1db2fc801159979dad22e6895756ebe64dee6e223ec144a9a9d80e79803c22f4"
