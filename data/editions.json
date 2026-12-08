@@ -1,675 +1,770 @@
 {
-  "_note": "页面皮肤登记表。每套皮肤 = 一份整页设计，只在 pages 里登记了当前栏目的皮肤才会出现在切换器里。新增皮肤：整页 HTML 放进 skins/_source/，这里加一条，然后 python3 build_site.py。",
-  "default": "default",
-  "storage_key": "pw_edition_v1",
-  "editions": [
-    {
-      "id": "default",
-      "name": "默认",
-      "tag": "",
-      "note": "建筑感栅格，98 档量级 + 角色 + 规则 + 材质全站",
-      "source": null,
-      "thumb": "static/img/editions/default.jpg",
-      "pages": {
-        "home": "index.html",
-        "materials": "materials.html",
-        "rules": "rules.html",
-        "character-yutu": "character/yutu.html",
-        "character-futan": "character/futan.html",
-        "character-tongguan": "character/tongguan.html",
-        "character-lufasi": "character/lufasi.html",
-        "character-linfei": "character/linfei.html",
-        "character-tianren": "character/tianren.html",
-        "character-divinity": "character/divinity.html",
-        "character-yog": "character/yog.html",
-        "character-jiangwuye": "character/jiangwuye.html",
-        "character-guchensha": "character/guchensha.html",
-        "character-xiayouzhe": "character/xiayouzhe.html",
-        "character-zhigaowangzuo": "character/zhigaowangzuo.html",
-        "character-nvwa": "character/nvwa.html",
-        "character-shiva": "character/shiva.html",
-        "character-sunwukong": "character/sunwukong.html",
-        "character-pangu": "character/pangu.html",
-        "character-starkiller": "character/starkiller.html",
-        "character-luofeng": "character/luofeng.html",
-        "character-xuqing": "character/xuqing.html",
-        "character-zhangyan": "character/zhangyan.html",
-        "character-juxingzhihui": "character/juxingzhihui.html",
-        "character-mozhe": "character/mozhe.html",
-        "character-shangdi": "character/shangdi.html",
-        "character-suzhou": "character/suzhou.html",
-        "character-baiguang": "character/baiguang.html",
-        "character-xingshen": "character/xingshen.html",
-        "character-wuxianbaoshi": "character/wuxianbaoshi.html",
-        "character-xuezhishaonv": "character/xuezhishaonv.html",
-        "character-aladiya": "character/aladiya.html"
-      }
-    },
-    {
-      "id": "suzhou-hanke",
-      "name": "寒柯玉衡",
-      "tag": "",
-      "note": "米纸留白榜书、枯树水墨、底部量级刻度尺与朱红靶心。",
-      "source": "skins/_source/suzhou-hanke.html",
-      "section": "character-suzhou",
-      "inject": "minimal",
-      "thumb": "static/img/editions/suzhou-hanke.jpg",
-      "pages": {
-        "character-suzhou": "skins/suzhou-hanke/character-suzhou.html"
-      }
-    },
-    {
-      "id": "tongguan-yunchi",
-      "name": "云螭负椁",
-      "tag": "",
-      "note": "云龙山涛水墨长卷、青铜古棺浮于其上，量级标尺与评定档案。",
-      "source": "skins/_source/tongguan-yunchi.html",
-      "section": "character-tongguan",
-      "inject": "minimal",
-      "thumb": "static/img/editions/tongguan-yunchi.jpg",
-      "pages": {
-        "character-tongguan": "skins/tongguan-yunchi/character-tongguan.html"
-      }
-    },
-    {
-      "id": "suzhou-zhoutian",
-      "name": "烛照周天",
-      "tag": "",
-      "note": "双层细框档案卡、朱红定级签，浑天仪星盘环抱中心烛火，昼夜双态。",
-      "source": "skins/_source/suzhou-zhoutian.html",
-      "section": "character-suzhou",
-      "inject": "minimal",
-      "thumb": "static/img/editions/suzhou-zhoutian.jpg",
-      "pages": {
-        "character-suzhou": "skins/suzhou-zhoutian/character-suzhou.html"
-      }
-    },
-    {
-      "id": "tongguan-danshu",
-      "name": "云椁丹书",
-      "tag": "",
-      "note": "竖排榜书朱印，云气浮铜椁，金石气",
-      "source": "skins/_source/tongguan-danshu.html",
-      "section": "character-tongguan",
-      "inject": "minimal",
-      "thumb": "static/img/editions/tongguan-danshu.jpg",
-      "pages": {
-        "character-tongguan": "skins/tongguan-danshu/character-tongguan.html"
-      }
-    },
-    {
-      "id": "yutu-shuanghao",
-      "name": "霜毫擘窠",
-      "tag": "",
-      "note": "御兔巨字榜书，朱红筋肉兔线稿",
-      "source": "skins/_source/yutu-shuanghao.html",
-      "section": "character-yutu",
-      "inject": "minimal",
-      "thumb": "static/img/editions/yutu-shuanghao.jpg",
-      "pages": {
-        "character-yutu": "skins/yutu-shuanghao/character-yutu.html"
-      }
-    },
-    {
-      "id": "pangu-tianguang",
-      "name": "天光既辟",
-      "tag": "",
-      "note": "金色天光初开，庙宇剪影，暖米纸",
-      "source": "skins/_source/pangu-tianguang.html",
-      "section": "character-pangu",
-      "inject": "minimal",
-      "thumb": "static/img/editions/pangu-tianguang.jpg",
-      "pages": {
-        "character-pangu": "skins/pangu-tianguang/character-pangu.html"
-      }
-    },
-    {
-      "id": "luofeng-xingcha",
-      "name": "星槎录",
-      "tag": "",
-      "note": "旧刊分栏、金色星轨漩涡，报刊档案气",
-      "source": "skins/_source/luofeng-xingcha.html",
-      "section": "character-luofeng",
-      "inject": "minimal",
-      "thumb": "static/img/editions/luofeng-xingcha.jpg",
-      "pages": {
-        "character-luofeng": "skins/luofeng-xingcha/character-luofeng.html"
-      }
-    },
-    {
-      "id": "pangu-honglu",
-      "name": "洪炉裂素",
-      "tag": "",
-      "note": "开天裂焰彩绘、朱印叠字",
-      "source": "skins/_source/pangu-honglu.html",
-      "section": "character-pangu",
-      "inject": "minimal",
-      "thumb": "static/img/editions/pangu-honglu.jpg",
-      "pages": {
-        "character-pangu": "skins/pangu-honglu/character-pangu.html"
-      }
-    },
-    {
-      "id": "futan-abyss",
-      "name": "沉墨长卷",
-      "tag": "",
-      "note": "近黑深渊里的诡秘地海，墨色沉到底，没有光。",
-      "source": "skins/_source/futan-abyss.html",
-      "section": "character-futan",
-      "inject": "minimal",
-      "thumb": "static/img/editions/futan-abyss.jpg",
-      "pages": {
-        "character-futan": "skins/futan-abyss/character-futan.html"
-      }
-    },
-    {
-      "id": "bronze-coffin",
-      "name": "铜柩长夜",
-      "tag": "",
-      "note": "茶白与长夜两套底色，赭金压在铜锈墨绿上，一具水墨灰烬里的青铜古棺。",
-      "source": "skins/_source/bronze-coffin.html",
-      "section": "character-tongguan",
-      "inject": "minimal",
-      "thumb": "static/img/editions/bronze-coffin.jpg",
-      "pages": {
-        "character-tongguan": "skins/bronze-coffin/character-tongguan.html"
-      }
-    },
-    {
-      "id": "ruphas-crimson",
-      "name": "绛翼",
-      "tag": "",
-      "note": "黑底上一尊金发黑翼巨像，珊瑚红印章压住衬线卷宗。",
-      "source": "skins/_source/ruphas-crimson.html",
-      "section": "character-lufasi",
-      "inject": "minimal",
-      "thumb": "static/img/editions/ruphas-crimson.jpg",
-      "pages": {
-        "character-lufasi": "skins/ruphas-crimson/character-lufasi.html"
-      }
-    },
-    {
-      "id": "linfei-inkseal",
-      "name": "朱契",
-      "tag": "",
-      "note": "水墨宣纸，朱印一枚，竖排写着「长生万万年·不败天地间」。",
-      "source": "skins/_source/linfei-inkseal.html",
-      "section": "character-linfei",
-      "inject": "minimal",
-      "thumb": "static/img/editions/linfei-inkseal.jpg",
-      "pages": {
-        "character-linfei": "skins/linfei-inkseal/character-linfei.html"
-      }
-    },
-    {
-      "id": "linfei-crystal",
-      "name": "晶宙",
-      "tag": "",
-      "note": "淡金宣纸上浮着一枚宇宙晶体光球，毛笔巨字，洪荒盘古。",
-      "source": "skins/_source/linfei-crystal.html",
-      "section": "character-linfei",
-      "inject": "minimal",
-      "thumb": "static/img/editions/linfei-crystal.jpg",
-      "pages": {
-        "character-linfei": "skins/linfei-crystal/character-linfei.html"
-      }
-    },
-    {
-      "id": "tianren-register",
-      "name": "星籍",
-      "tag": "",
-      "note": "深空黑洞与初星星云，黄铜衬线巨字，章节排成天体登记册。",
-      "source": "skins/_source/tianren-register.html",
-      "section": "character-tianren",
-      "inject": "minimal",
-      "font_rewrite": true,
-      "thumb": "static/img/editions/tianren-register.jpg",
-      "pages": {
-        "character-tianren": "skins/tianren-register/character-tianren.html"
-      }
-    },
-    {
-      "id": "divinity-seal",
-      "name": "同心符环",
-      "tag": "",
-      "note": "淡金羊皮纸，一圈同心符环，金色衬线巨字「至高神性」。",
-      "source": "skins/_source/divinity-seal.html",
-      "section": "character-divinity",
-      "inject": "minimal",
-      "font_rewrite": true,
-      "thumb": "static/img/editions/divinity-seal.jpg",
-      "pages": {
-        "character-divinity": "skins/divinity-seal/character-divinity.html"
-      }
-    },
-    {
-      "id": "material-specimen",
-      "name": "衡尺标本志",
-      "tag": "",
-      "note": "博物版画风：矿石晶体、黄铜卡尺与天体剖面，标度志式的材质破坏能量图谱。",
-      "source": "skins/_source/material-specimen.html",
-      "section": "materials",
-      "inject": "minimal",
-      "thumb": "static/img/editions/material-specimen.jpg",
-      "pages": {
-        "materials": "skins/material-specimen/materials.html"
-      }
-    },
-    {
-      "id": "material-orbital",
-      "name": "轨观碎星",
-      "tag": "",
-      "note": "冷蓝灰极简：断裂样本、轨道观测与云层观测的衡天档案式破坏能量数据库。",
-      "source": "skins/_source/material-orbital.html",
-      "section": "materials",
-      "inject": "minimal",
-      "thumb": "static/img/editions/material-orbital.jpg",
-      "pages": {
-        "materials": "skins/material-orbital/materials.html"
-      }
-    },
-    {
-      "id": "yog-bronze-key",
-      "name": "门之枢",
-      "tag": "",
-      "note": "黄铜金配米纸，近黑绿的外神卷宗，一枚门之钥。",
-      "source": "skins/_source/yog-bronze-key.html",
-      "section": "character-yog",
-      "inject": "minimal",
-      "thumb": "static/img/editions/yog-bronze-key.jpg",
-      "pages": {
-        "character-yog": "skins/yog-bronze-key/character-yog.html"
-      }
-    },
-    {
-      "id": "divinity-gilt",
-      "name": "金策",
-      "tag": "",
-      "note": "纯金箔面压米白羊皮纸，衬线巨字「我就是我·至高神性」。",
-      "source": "skins/_source/divinity-gilt.html",
-      "section": "character-divinity",
-      "inject": "minimal",
-      "thumb": "static/img/editions/divinity-gilt.jpg",
-      "pages": {
-        "character-divinity": "skins/divinity-gilt/character-divinity.html"
-      }
-    },
-    {
-      "id": "yog-teal-vortex",
-      "name": "涡相录",
-      "tag": "",
-      "note": "黄铜金与青绿涡旋，近黑底，主视觉会动。",
-      "source": "skins/_source/yog-teal-vortex.html",
-      "section": "character-yog",
-      "inject": "minimal",
-      "thumb": "static/img/editions/yog-teal-vortex.jpg",
-      "pages": {
-        "character-yog": "skins/yog-teal-vortex/character-yog.html"
-      }
-    },
-    {
-      "id": "divinity-starember",
-      "name": "星烬",
-      "tag": "",
-      "note": "近黑夜空里飘着亮金星烬，米纸衬线。",
-      "source": "skins/_source/divinity-starember.html",
-      "section": "character-divinity",
-      "inject": "minimal",
-      "thumb": "static/img/editions/divinity-starember.jpg",
-      "pages": {
-        "character-divinity": "skins/divinity-starember/character-divinity.html"
-      }
-    },
-    {
-      "id": "xuanheng",
-      "name": "宣衡典章",
-      "tag": "",
-      "note": "米纸水墨，朱印 ⊙ 日轮，衡天体系全文典章。",
-      "source": "skins/_source/xuanheng.html",
-      "section": "rules",
-      "inject": "minimal",
-      "thumb": "static/img/editions/xuanheng.jpg",
-      "pages": {
-        "rules": "skins/xuanheng/rules.html"
-      }
-    },
-    {
-      "id": "jiangwuye-starvortex",
-      "name": "悬榜孤崖",
-      "tag": "",
-      "note": "青蓝星系漩涡，金榜书「江无夜」，深空孤崖。",
-      "source": "skins/_source/jiangwuye-starvortex.html",
-      "section": "character-jiangwuye",
-      "inject": "minimal",
-      "thumb": "static/img/editions/jiangwuye-starvortex.jpg",
-      "pages": {
-        "character-jiangwuye": "skins/jiangwuye-starvortex/character-jiangwuye.html"
-      }
-    },
-    {
-      "id": "jiangwuye-eclipsring",
-      "name": "终焉金环",
-      "tag": "",
-      "note": "近黑金环日蚀，极简留白，TERMINUS 终焉。",
-      "source": "skins/_source/jiangwuye-eclipsring.html",
-      "section": "character-jiangwuye",
-      "inject": "minimal",
-      "thumb": "static/img/editions/jiangwuye-eclipsring.jpg",
-      "pages": {
-        "character-jiangwuye": "skins/jiangwuye-eclipsring/character-jiangwuye.html"
-      }
-    },
-    {
-      "id": "xuanji",
-      "name": "仪轨",
-      "tag": "",
-      "note": "深空浑天仪，金线星轨，朱金印。",
-      "source": "skins/_source/xuanji.html",
-      "section": "rules",
-      "inject": "minimal",
-      "thumb": "static/img/editions/xuanji.jpg",
-      "pages": {
-        "rules": "skins/xuanji/rules.html"
-      }
-    },
-    {
-      "id": "zhuban",
-      "name": "朱版",
-      "tag": "",
-      "note": "米纸朱印，大字衡天，竖排目录与版本牌。",
-      "source": "skins/_source/zhuban.html",
-      "section": "rules",
-      "inject": "minimal",
-      "thumb": "static/img/editions/zhuban.jpg",
-      "pages": {
-        "rules": "skins/zhuban/rules.html"
-      }
-    },
-    {
-      "id": "guchensha-molong",
-      "name": "墨龙山水",
-      "tag": "",
-      "note": "青绿山水，水墨龙，朱印与毛笔大字。",
-      "source": "skins/_source/guchensha-molong.html",
-      "section": "character-guchensha",
-      "inject": "minimal",
-      "thumb": "static/img/editions/guchensha-molong.jpg",
-      "pages": {
-        "character-guchensha": "skins/guchensha-molong/character-guchensha.html"
-      }
-    },
-    {
-      "id": "xiayouzhe-sujuan",
-      "name": "素卷",
-      "tag": "",
-      "note": "米纸水墨长卷，一轮淡红日，版式克制。",
-      "source": "skins/_source/xiayouzhe-sujuan.html",
-      "section": "character-xiayouzhe",
-      "inject": "minimal",
-      "thumb": "static/img/editions/xiayouzhe-sujuan.jpg",
-      "pages": {
-        "character-xiayouzhe": "skins/xiayouzhe-sujuan/character-xiayouzhe.html"
-      }
-    },
-    {
-      "id": "zhigaowangzuo-rilun",
-      "name": "日轮",
-      "tag": "",
-      "note": "黑金铜版画，巨大日蚀光环，机神立绘，衬线巨字。",
-      "source": "skins/_source/zhigaowangzuo-rilun.html",
-      "section": "character-zhigaowangzuo",
-      "inject": "minimal",
-      "thumb": "static/img/editions/zhigaowangzuo-rilun.jpg",
-      "pages": {
-        "character-zhigaowangzuo": "skins/zhigaowangzuo-rilun/character-zhigaowangzuo.html"
-      }
-    },
-    {
-      "id": "xuezhishaonv-sujian",
-      "name": "素笺留霜",
-      "tag": "",
-      "note": "米纸线描，淡墨雪姬，封面图后缀已修正为 jpg。",
-      "source": "skins/_source/xuezhishaonv-sujian.html",
-      "section": "character-xuezhishaonv",
-      "inject": "minimal",
-      "thumb": "static/img/editions/xuezhishaonv-sujian.jpg",
-      "pages": {
-        "character-xuezhishaonv": "skins/xuezhishaonv-sujian/character-xuezhishaonv.html"
-      }
-    },
-    {
-      "id": "nvwa-xuanqiong",
-      "name": "竹帛苍穹",
-      "tag": "",
-      "note": "玄穹与竹帛双卷，女娲补天插画与信息卡片。",
-      "source": "skins/_source/nvwa-xuanqiong.html",
-      "section": "character-nvwa",
-      "inject": "minimal",
-      "thumb": "static/img/editions/nvwa-xuanqiong.jpg",
-      "pages": {
-        "character-nvwa": "skins/nvwa-xuanqiong/character-nvwa.html"
-      }
-    },
-    {
-      "id": "nvwa-boshan",
-      "name": "炼石擎天",
-      "tag": "",
-      "note": "深蓝星空女娲补天主视觉，居中标题双主题。",
-      "source": "skins/_source/nvwa-boshan.html",
-      "section": "character-nvwa",
-      "inject": "minimal",
-      "thumb": "static/img/editions/nvwa-boshan.jpg",
-      "pages": {
-        "character-nvwa": "skins/nvwa-boshan/character-nvwa.html"
-      }
-    },
-    {
-      "id": "zhangyan-zifu",
-      "name": "紫府云篆",
-      "tag": "",
-      "note": "紫府仙境云篆天书，紫霞山水人物立绘，米纸亮色卷首。",
-      "source": "skins/_source/zhangyan-zifu.html",
-      "section": "character-zhangyan",
-      "inject": "minimal",
-      "thumb": "static/img/editions/zhangyan-zifu.jpg",
-      "pages": {
-        "character-zhangyan": "skins/zhangyan-zifu/character-zhangyan.html"
-      }
-    },
-    {
-      "id": "pangu-hunyuan",
-      "name": "开天",
-      "tag": "",
-      "note": "混沌巨人持斧开天、金色流光山峦，暗色史诗版。",
-      "source": "skins/_source/pangu-hunyuan.html",
-      "section": "character-pangu",
-      "inject": "minimal",
-      "thumb": "static/img/editions/pangu-hunyuan.jpg",
-      "pages": {
-        "character-pangu": "skins/pangu-hunyuan/character-pangu.html"
-      }
-    },
-    {
-      "id": "xuezhishaonv-xingyi",
-      "name": "星翼月墀",
-      "tag": "",
-      "note": "深紫金发带翼少女、月轮星屑，华美暗色版。",
-      "source": "skins/_source/xuezhishaonv-xingyi.html",
-      "section": "character-xuezhishaonv",
-      "inject": "minimal",
-      "thumb": "static/img/editions/xuezhishaonv-xingyi.jpg",
-      "pages": {
-        "character-xuezhishaonv": "skins/xuezhishaonv-xingyi/character-xuezhishaonv.html"
-      }
-    },
-    {
-      "id": "guchensha-yunzhan",
-      "name": "日观峰",
-      "tag": "",
-      "note": "米纸水墨群山红日、云海栈道孤人，古典亮色版。",
-      "source": "skins/_source/guchensha-yunzhan.html",
-      "section": "character-guchensha",
-      "inject": "minimal",
-      "thumb": "static/img/editions/guchensha-yunzhan.jpg",
-      "pages": {
-        "character-guchensha": "skins/guchensha-yunzhan/character-guchensha.html"
-      }
-    },
-    {
-      "id": "juxingzhihui-lingchun",
-      "name": "灵椿",
-      "tag": "",
-      "note": "深青宇宙巨树、青绿荧光数据流，科幻暗色版。",
-      "source": "skins/_source/juxingzhihui-lingchun.html",
-      "section": "character-juxingzhihui",
-      "inject": "minimal",
-      "thumb": "static/img/editions/juxingzhihui-lingchun.jpg",
-      "pages": {
-        "character-juxingzhihui": "skins/juxingzhihui-lingchun/character-juxingzhihui.html"
-      }
-    },
-    {
-      "id": "sunwukong-lingtai",
-      "name": "灵台夜狩",
-      "tag": "",
-      "note": "金甲大圣月夜星图、云纹，暗色版。",
-      "source": "skins/_source/sunwukong-lingtai.html",
-      "section": "character-sunwukong",
-      "inject": "minimal",
-      "thumb": "static/img/editions/sunwukong-lingtai.jpg",
-      "pages": {
-        "character-sunwukong": "skins/sunwukong-lingtai/character-sunwukong.html"
-      }
-    },
-    {
-      "id": "mozhe-mijing",
-      "name": "花园迷径",
-      "tag": "",
-      "note": "米纸网格迷宫花园铜版画、赭红点缀，亮色古典卷首。",
-      "source": "skins/_source/mozhe-mijing.html",
-      "section": "character-mozhe",
-      "inject": "minimal",
-      "thumb": "static/img/editions/mozhe-mijing.jpg",
-      "pages": {
-        "character-mozhe": "skins/mozhe-mijing/character-mozhe.html"
-      }
-    },
-    {
-      "id": "mozhe-xingluo",
-      "name": "星络",
-      "tag": "",
-      "note": "暗蓝金线星系网络、星体旋臂，暗色典章阅读器。",
-      "source": "skins/_source/mozhe-xingluo.html",
-      "section": "character-mozhe",
-      "inject": "minimal",
-      "thumb": "static/img/editions/mozhe-xingluo.jpg",
-      "pages": {
-        "character-mozhe": "skins/mozhe-xingluo/character-mozhe.html"
-      }
-    },
-    {
-      "id": "mozhe-qingke",
-      "name": "青柯",
-      "tag": "",
-      "note": "墨绿深色、青绿荧光发光巨树盘根，暗色静心版。",
-      "source": "skins/_source/mozhe-qingke.html",
-      "section": "character-mozhe",
-      "inject": "minimal",
-      "thumb": "static/img/editions/mozhe-qingke.jpg",
-      "pages": {
-        "character-mozhe": "skins/mozhe-qingke/character-mozhe.html"
-      }
-    },
-    {
-      "id": "starkiller-chixiao",
-      "name": "赤霄贯星",
-      "tag": "",
-      "note": "深蓝黑、激光贯穿冰封行星、赤红光束，科幻档案暗色版。",
-      "source": "skins/_source/starkiller-chixiao.html",
-      "section": "character-starkiller",
-      "inject": "minimal",
-      "thumb": "static/img/editions/starkiller-chixiao.jpg",
-      "pages": {
-        "character-starkiller": "skins/starkiller-chixiao/character-starkiller.html"
-      }
-    },
-    {
-      "id": "starkiller-liexing",
-      "name": "裂星痕",
-      "tag": "",
-      "note": "黑底行星劈裂、金色能量流、红核，暗色版。",
-      "source": "skins/_source/starkiller-liexing.html",
-      "section": "character-starkiller",
-      "inject": "minimal",
-      "thumb": "static/img/editions/starkiller-liexing.jpg",
-      "pages": {
-        "character-starkiller": "skins/starkiller-liexing/character-starkiller.html"
-      }
-    },
-    {
-      "id": "xingshen-heng",
-      "name": "星衡",
-      "tag": "",
-      "note": "深蓝星空、金色浑天星轨罗盘，暗色华美版。",
-      "source": "skins/_source/xingshen-heng.html",
-      "section": "character-xingshen",
-      "inject": "minimal",
-      "thumb": "static/img/editions/xingshen-heng.jpg",
-      "pages": {
-        "character-xingshen": "skins/xingshen-heng/character-xingshen.html"
-      }
-    },
-    {
-      "id": "xingshen-zhixing",
-      "name": "织星",
-      "tag": "",
-      "note": "纯黑底、白色星丝神经网络与黑洞漩涡，极简冷峻暗色版。",
-      "source": "skins/_source/xingshen-zhixing.html",
-      "section": "character-xingshen",
-      "inject": "minimal",
-      "thumb": "static/img/editions/xingshen-zhixing.jpg",
-      "pages": {
-        "character-xingshen": "skins/xingshen-zhixing/character-xingshen.html"
-      }
-    },
-    {
-      "id": "baiguang-gufeng",
-      "name": "孤峰照夜",
-      "tag": "",
-      "note": "黑底孤峰星夜、峰顶白光刺破天幕，冷蓝暗色版。",
-      "source": "skins/_source/baiguang-gufeng.html",
-      "section": "character-baiguang",
-      "inject": "minimal",
-      "thumb": "static/img/editions/baiguang-gufeng.jpg",
-      "pages": {
-        "character-baiguang": "skins/baiguang-gufeng/character-baiguang.html"
-      }
-    },
-    {
-      "id": "baiguang-huanji",
-      "name": "环极",
-      "tag": "",
-      "note": "深蓝黑、发光同心圆轨道仪与中心白核，精密冷光暗色版。",
-      "source": "skins/_source/baiguang-huanji.html",
-      "section": "character-baiguang",
-      "inject": "minimal",
-      "thumb": "static/img/editions/baiguang-huanji.jpg",
-      "pages": {
-        "character-baiguang": "skins/baiguang-huanji/character-baiguang.html"
-      }
-    },
-    {
-      "id": "shiva-yeke",
-      "name": "三目夜刻",
-      "tag": "",
-      "note": "暗紫褐版画、湿婆三目侧颜、三叉戟与雪山曼陀罗，暗色史诗版。",
-      "source": "skins/_source/shiva-yeke.html",
-      "section": "character-shiva",
-      "inject": "minimal",
-      "thumb": "static/img/editions/shiva-yeke.jpg",
-      "pages": {
-        "character-shiva": "skins/shiva-yeke/character-shiva.html"
-      }
-    }
-  ]
+ "_note": "页面皮肤登记表。每套皮肤 = 一份整页设计，只在 pages 里登记了当前栏目的皮肤才会出现在切换器里。新增皮肤：整页 HTML 放进 skins/_source/，这里加一条，然后 python3 build_site.py。",
+ "default": "default",
+ "storage_key": "pw_edition_v1",
+ "editions": [
+  {
+   "id": "default",
+   "name": "默认",
+   "tag": "",
+   "note": "建筑感栅格，98 档量级 + 角色 + 规则 + 材质全站",
+   "source": null,
+   "thumb": "static/img/editions/default.jpg",
+   "pages": {
+    "home": "index.html",
+    "materials": "materials.html",
+    "rules": "rules.html",
+    "character-yutu": "character/yutu.html",
+    "character-futan": "character/futan.html",
+    "character-tongguan": "character/tongguan.html",
+    "character-lufasi": "character/lufasi.html",
+    "character-linfei": "character/linfei.html",
+    "character-tianren": "character/tianren.html",
+    "character-divinity": "character/divinity.html",
+    "character-yog": "character/yog.html",
+    "character-jiangwuye": "character/jiangwuye.html",
+    "character-guchensha": "character/guchensha.html",
+    "character-xiayouzhe": "character/xiayouzhe.html",
+    "character-zhigaowangzuo": "character/zhigaowangzuo.html",
+    "character-nvwa": "character/nvwa.html",
+    "character-shiva": "character/shiva.html",
+    "character-sunwukong": "character/sunwukong.html",
+    "character-pangu": "character/pangu.html",
+    "character-starkiller": "character/starkiller.html",
+    "character-luofeng": "character/luofeng.html",
+    "character-xuqing": "character/xuqing.html",
+    "character-zhangyan": "character/zhangyan.html",
+    "character-juxingzhihui": "character/juxingzhihui.html",
+    "character-mozhe": "character/mozhe.html",
+    "character-shangdi": "character/shangdi.html",
+    "character-suzhou": "character/suzhou.html",
+    "character-baiguang": "character/baiguang.html",
+    "character-xingshen": "character/xingshen.html",
+    "character-wuxianbaoshi": "character/wuxianbaoshi.html",
+    "character-xuezhishaonv": "character/xuezhishaonv.html",
+    "character-aladiya": "character/aladiya.html",
+    "character-zeus": "character/zeus.html",
+    "character-vishnu": "character/vishnu.html",
+    "character-luya": "character/luya.html",
+    "character-pilu": "character/pilu.html"
+   }
+  },
+  {
+   "id": "suzhou-hanke",
+   "name": "寒柯玉衡",
+   "tag": "",
+   "note": "米纸留白榜书、枯树水墨、底部量级刻度尺与朱红靶心。",
+   "source": "skins/_source/suzhou-hanke.html",
+   "section": "character-suzhou",
+   "inject": "minimal",
+   "thumb": "static/img/editions/suzhou-hanke.jpg",
+   "pages": {
+    "character-suzhou": "skins/suzhou-hanke/character-suzhou.html"
+   }
+  },
+  {
+   "id": "tongguan-yunchi",
+   "name": "云螭负椁",
+   "tag": "",
+   "note": "云龙山涛水墨长卷、青铜古棺浮于其上，量级标尺与评定档案。",
+   "source": "skins/_source/tongguan-yunchi.html",
+   "section": "character-tongguan",
+   "inject": "minimal",
+   "thumb": "static/img/editions/tongguan-yunchi.jpg",
+   "pages": {
+    "character-tongguan": "skins/tongguan-yunchi/character-tongguan.html"
+   }
+  },
+  {
+   "id": "suzhou-zhoutian",
+   "name": "烛照周天",
+   "tag": "",
+   "note": "双层细框档案卡、朱红定级签，浑天仪星盘环抱中心烛火，昼夜双态。",
+   "source": "skins/_source/suzhou-zhoutian.html",
+   "section": "character-suzhou",
+   "inject": "minimal",
+   "thumb": "static/img/editions/suzhou-zhoutian.jpg",
+   "pages": {
+    "character-suzhou": "skins/suzhou-zhoutian/character-suzhou.html"
+   }
+  },
+  {
+   "id": "tongguan-danshu",
+   "name": "云椁丹书",
+   "tag": "",
+   "note": "竖排榜书朱印，云气浮铜椁，金石气",
+   "source": "skins/_source/tongguan-danshu.html",
+   "section": "character-tongguan",
+   "inject": "minimal",
+   "thumb": "static/img/editions/tongguan-danshu.jpg",
+   "pages": {
+    "character-tongguan": "skins/tongguan-danshu/character-tongguan.html"
+   }
+  },
+  {
+   "id": "yutu-shuanghao",
+   "name": "霜毫擘窠",
+   "tag": "",
+   "note": "御兔巨字榜书，朱红筋肉兔线稿",
+   "source": "skins/_source/yutu-shuanghao.html",
+   "section": "character-yutu",
+   "inject": "minimal",
+   "thumb": "static/img/editions/yutu-shuanghao.jpg",
+   "pages": {
+    "character-yutu": "skins/yutu-shuanghao/character-yutu.html"
+   }
+  },
+  {
+   "id": "pangu-tianguang",
+   "name": "天光既辟",
+   "tag": "",
+   "note": "金色天光初开，庙宇剪影，暖米纸",
+   "source": "skins/_source/pangu-tianguang.html",
+   "section": "character-pangu",
+   "inject": "minimal",
+   "thumb": "static/img/editions/pangu-tianguang.jpg",
+   "pages": {
+    "character-pangu": "skins/pangu-tianguang/character-pangu.html"
+   }
+  },
+  {
+   "id": "luofeng-xingcha",
+   "name": "星槎录",
+   "tag": "",
+   "note": "旧刊分栏、金色星轨漩涡，报刊档案气",
+   "source": "skins/_source/luofeng-xingcha.html",
+   "section": "character-luofeng",
+   "inject": "minimal",
+   "thumb": "static/img/editions/luofeng-xingcha.jpg",
+   "pages": {
+    "character-luofeng": "skins/luofeng-xingcha/character-luofeng.html"
+   }
+  },
+  {
+   "id": "pangu-honglu",
+   "name": "洪炉裂素",
+   "tag": "",
+   "note": "开天裂焰彩绘、朱印叠字",
+   "source": "skins/_source/pangu-honglu.html",
+   "section": "character-pangu",
+   "inject": "minimal",
+   "thumb": "static/img/editions/pangu-honglu.jpg",
+   "pages": {
+    "character-pangu": "skins/pangu-honglu/character-pangu.html"
+   }
+  },
+  {
+   "id": "futan-abyss",
+   "name": "沉墨长卷",
+   "tag": "",
+   "note": "近黑深渊里的诡秘地海，墨色沉到底，没有光。",
+   "source": "skins/_source/futan-abyss.html",
+   "section": "character-futan",
+   "inject": "minimal",
+   "thumb": "static/img/editions/futan-abyss.jpg",
+   "pages": {
+    "character-futan": "skins/futan-abyss/character-futan.html"
+   }
+  },
+  {
+   "id": "bronze-coffin",
+   "name": "铜柩长夜",
+   "tag": "",
+   "note": "茶白与长夜两套底色，赭金压在铜锈墨绿上，一具水墨灰烬里的青铜古棺。",
+   "source": "skins/_source/bronze-coffin.html",
+   "section": "character-tongguan",
+   "inject": "minimal",
+   "thumb": "static/img/editions/bronze-coffin.jpg",
+   "pages": {
+    "character-tongguan": "skins/bronze-coffin/character-tongguan.html"
+   }
+  },
+  {
+   "id": "ruphas-crimson",
+   "name": "绛翼",
+   "tag": "",
+   "note": "黑底上一尊金发黑翼巨像，珊瑚红印章压住衬线卷宗。",
+   "source": "skins/_source/ruphas-crimson.html",
+   "section": "character-lufasi",
+   "inject": "minimal",
+   "thumb": "static/img/editions/ruphas-crimson.jpg",
+   "pages": {
+    "character-lufasi": "skins/ruphas-crimson/character-lufasi.html"
+   }
+  },
+  {
+   "id": "linfei-inkseal",
+   "name": "朱契",
+   "tag": "",
+   "note": "水墨宣纸，朱印一枚，竖排写着「长生万万年·不败天地间」。",
+   "source": "skins/_source/linfei-inkseal.html",
+   "section": "character-linfei",
+   "inject": "minimal",
+   "thumb": "static/img/editions/linfei-inkseal.jpg",
+   "pages": {
+    "character-linfei": "skins/linfei-inkseal/character-linfei.html"
+   }
+  },
+  {
+   "id": "linfei-crystal",
+   "name": "晶宙",
+   "tag": "",
+   "note": "淡金宣纸上浮着一枚宇宙晶体光球，毛笔巨字，洪荒盘古。",
+   "source": "skins/_source/linfei-crystal.html",
+   "section": "character-linfei",
+   "inject": "minimal",
+   "thumb": "static/img/editions/linfei-crystal.jpg",
+   "pages": {
+    "character-linfei": "skins/linfei-crystal/character-linfei.html"
+   }
+  },
+  {
+   "id": "tianren-register",
+   "name": "星籍",
+   "tag": "",
+   "note": "深空黑洞与初星星云，黄铜衬线巨字，章节排成天体登记册。",
+   "source": "skins/_source/tianren-register.html",
+   "section": "character-tianren",
+   "inject": "minimal",
+   "font_rewrite": true,
+   "thumb": "static/img/editions/tianren-register.jpg",
+   "pages": {
+    "character-tianren": "skins/tianren-register/character-tianren.html"
+   }
+  },
+  {
+   "id": "divinity-seal",
+   "name": "同心符环",
+   "tag": "",
+   "note": "淡金羊皮纸，一圈同心符环，金色衬线巨字「至高神性」。",
+   "source": "skins/_source/divinity-seal.html",
+   "section": "character-divinity",
+   "inject": "minimal",
+   "font_rewrite": true,
+   "thumb": "static/img/editions/divinity-seal.jpg",
+   "pages": {
+    "character-divinity": "skins/divinity-seal/character-divinity.html"
+   }
+  },
+  {
+   "id": "material-specimen",
+   "name": "衡尺标本志",
+   "tag": "",
+   "note": "博物版画风：矿石晶体、黄铜卡尺与天体剖面，标度志式的材质破坏能量图谱。",
+   "source": "skins/_source/material-specimen.html",
+   "section": "materials",
+   "inject": "minimal",
+   "thumb": "static/img/editions/material-specimen.jpg",
+   "pages": {
+    "materials": "skins/material-specimen/materials.html"
+   }
+  },
+  {
+   "id": "material-orbital",
+   "name": "轨观碎星",
+   "tag": "",
+   "note": "冷蓝灰极简：断裂样本、轨道观测与云层观测的衡天档案式破坏能量数据库。",
+   "source": "skins/_source/material-orbital.html",
+   "section": "materials",
+   "inject": "minimal",
+   "thumb": "static/img/editions/material-orbital.jpg",
+   "pages": {
+    "materials": "skins/material-orbital/materials.html"
+   }
+  },
+  {
+   "id": "yog-bronze-key",
+   "name": "门之枢",
+   "tag": "",
+   "note": "黄铜金配米纸，近黑绿的外神卷宗，一枚门之钥。",
+   "source": "skins/_source/yog-bronze-key.html",
+   "section": "character-yog",
+   "inject": "minimal",
+   "thumb": "static/img/editions/yog-bronze-key.jpg",
+   "pages": {
+    "character-yog": "skins/yog-bronze-key/character-yog.html"
+   }
+  },
+  {
+   "id": "divinity-gilt",
+   "name": "金策",
+   "tag": "",
+   "note": "纯金箔面压米白羊皮纸，衬线巨字「我就是我·至高神性」。",
+   "source": "skins/_source/divinity-gilt.html",
+   "section": "character-divinity",
+   "inject": "minimal",
+   "thumb": "static/img/editions/divinity-gilt.jpg",
+   "pages": {
+    "character-divinity": "skins/divinity-gilt/character-divinity.html"
+   }
+  },
+  {
+   "id": "yog-teal-vortex",
+   "name": "涡相录",
+   "tag": "",
+   "note": "黄铜金与青绿涡旋，近黑底，主视觉会动。",
+   "source": "skins/_source/yog-teal-vortex.html",
+   "section": "character-yog",
+   "inject": "minimal",
+   "thumb": "static/img/editions/yog-teal-vortex.jpg",
+   "pages": {
+    "character-yog": "skins/yog-teal-vortex/character-yog.html"
+   }
+  },
+  {
+   "id": "divinity-starember",
+   "name": "星烬",
+   "tag": "",
+   "note": "近黑夜空里飘着亮金星烬，米纸衬线。",
+   "source": "skins/_source/divinity-starember.html",
+   "section": "character-divinity",
+   "inject": "minimal",
+   "thumb": "static/img/editions/divinity-starember.jpg",
+   "pages": {
+    "character-divinity": "skins/divinity-starember/character-divinity.html"
+   }
+  },
+  {
+   "id": "xuanheng",
+   "name": "宣衡典章",
+   "tag": "",
+   "note": "米纸水墨，朱印 ⊙ 日轮，衡天体系全文典章。",
+   "source": "skins/_source/xuanheng.html",
+   "section": "rules",
+   "inject": "minimal",
+   "thumb": "static/img/editions/xuanheng.jpg",
+   "pages": {
+    "rules": "skins/xuanheng/rules.html"
+   }
+  },
+  {
+   "id": "jiangwuye-starvortex",
+   "name": "悬榜孤崖",
+   "tag": "",
+   "note": "青蓝星系漩涡，金榜书「江无夜」，深空孤崖。",
+   "source": "skins/_source/jiangwuye-starvortex.html",
+   "section": "character-jiangwuye",
+   "inject": "minimal",
+   "thumb": "static/img/editions/jiangwuye-starvortex.jpg",
+   "pages": {
+    "character-jiangwuye": "skins/jiangwuye-starvortex/character-jiangwuye.html"
+   }
+  },
+  {
+   "id": "jiangwuye-eclipsring",
+   "name": "终焉金环",
+   "tag": "",
+   "note": "近黑金环日蚀，极简留白，TERMINUS 终焉。",
+   "source": "skins/_source/jiangwuye-eclipsring.html",
+   "section": "character-jiangwuye",
+   "inject": "minimal",
+   "thumb": "static/img/editions/jiangwuye-eclipsring.jpg",
+   "pages": {
+    "character-jiangwuye": "skins/jiangwuye-eclipsring/character-jiangwuye.html"
+   }
+  },
+  {
+   "id": "xuanji",
+   "name": "仪轨",
+   "tag": "",
+   "note": "深空浑天仪，金线星轨，朱金印。",
+   "source": "skins/_source/xuanji.html",
+   "section": "rules",
+   "inject": "minimal",
+   "thumb": "static/img/editions/xuanji.jpg",
+   "pages": {
+    "rules": "skins/xuanji/rules.html"
+   }
+  },
+  {
+   "id": "zhuban",
+   "name": "朱版",
+   "tag": "",
+   "note": "米纸朱印，大字衡天，竖排目录与版本牌。",
+   "source": "skins/_source/zhuban.html",
+   "section": "rules",
+   "inject": "minimal",
+   "thumb": "static/img/editions/zhuban.jpg",
+   "pages": {
+    "rules": "skins/zhuban/rules.html"
+   }
+  },
+  {
+   "id": "guchensha-molong",
+   "name": "墨龙山水",
+   "tag": "",
+   "note": "青绿山水，水墨龙，朱印与毛笔大字。",
+   "source": "skins/_source/guchensha-molong.html",
+   "section": "character-guchensha",
+   "inject": "minimal",
+   "thumb": "static/img/editions/guchensha-molong.jpg",
+   "pages": {
+    "character-guchensha": "skins/guchensha-molong/character-guchensha.html"
+   }
+  },
+  {
+   "id": "xiayouzhe-sujuan",
+   "name": "素卷",
+   "tag": "",
+   "note": "米纸水墨长卷，一轮淡红日，版式克制。",
+   "source": "skins/_source/xiayouzhe-sujuan.html",
+   "section": "character-xiayouzhe",
+   "inject": "minimal",
+   "thumb": "static/img/editions/xiayouzhe-sujuan.jpg",
+   "pages": {
+    "character-xiayouzhe": "skins/xiayouzhe-sujuan/character-xiayouzhe.html"
+   }
+  },
+  {
+   "id": "zhigaowangzuo-rilun",
+   "name": "日轮",
+   "tag": "",
+   "note": "黑金铜版画，巨大日蚀光环，机神立绘，衬线巨字。",
+   "source": "skins/_source/zhigaowangzuo-rilun.html",
+   "section": "character-zhigaowangzuo",
+   "inject": "minimal",
+   "thumb": "static/img/editions/zhigaowangzuo-rilun.jpg",
+   "pages": {
+    "character-zhigaowangzuo": "skins/zhigaowangzuo-rilun/character-zhigaowangzuo.html"
+   }
+  },
+  {
+   "id": "xuezhishaonv-sujian",
+   "name": "素笺留霜",
+   "tag": "",
+   "note": "米纸线描，淡墨雪姬，封面图后缀已修正为 jpg。",
+   "source": "skins/_source/xuezhishaonv-sujian.html",
+   "section": "character-xuezhishaonv",
+   "inject": "minimal",
+   "thumb": "static/img/editions/xuezhishaonv-sujian.jpg",
+   "pages": {
+    "character-xuezhishaonv": "skins/xuezhishaonv-sujian/character-xuezhishaonv.html"
+   }
+  },
+  {
+   "id": "nvwa-xuanqiong",
+   "name": "竹帛苍穹",
+   "tag": "",
+   "note": "玄穹与竹帛双卷，女娲补天插画与信息卡片。",
+   "source": "skins/_source/nvwa-xuanqiong.html",
+   "section": "character-nvwa",
+   "inject": "minimal",
+   "thumb": "static/img/editions/nvwa-xuanqiong.jpg",
+   "pages": {
+    "character-nvwa": "skins/nvwa-xuanqiong/character-nvwa.html"
+   }
+  },
+  {
+   "id": "nvwa-boshan",
+   "name": "炼石擎天",
+   "tag": "",
+   "note": "深蓝星空女娲补天主视觉，居中标题双主题。",
+   "source": "skins/_source/nvwa-boshan.html",
+   "section": "character-nvwa",
+   "inject": "minimal",
+   "thumb": "static/img/editions/nvwa-boshan.jpg",
+   "pages": {
+    "character-nvwa": "skins/nvwa-boshan/character-nvwa.html"
+   }
+  },
+  {
+   "id": "zhangyan-zifu",
+   "name": "紫府云篆",
+   "tag": "",
+   "note": "紫府仙境云篆天书，紫霞山水人物立绘，米纸亮色卷首。",
+   "source": "skins/_source/zhangyan-zifu.html",
+   "section": "character-zhangyan",
+   "inject": "minimal",
+   "thumb": "static/img/editions/zhangyan-zifu.jpg",
+   "pages": {
+    "character-zhangyan": "skins/zhangyan-zifu/character-zhangyan.html"
+   }
+  },
+  {
+   "id": "pangu-hunyuan",
+   "name": "开天",
+   "tag": "",
+   "note": "混沌巨人持斧开天、金色流光山峦，暗色史诗版。",
+   "source": "skins/_source/pangu-hunyuan.html",
+   "section": "character-pangu",
+   "inject": "minimal",
+   "thumb": "static/img/editions/pangu-hunyuan.jpg",
+   "pages": {
+    "character-pangu": "skins/pangu-hunyuan/character-pangu.html"
+   }
+  },
+  {
+   "id": "xuezhishaonv-xingyi",
+   "name": "星翼月墀",
+   "tag": "",
+   "note": "深紫金发带翼少女、月轮星屑，华美暗色版。",
+   "source": "skins/_source/xuezhishaonv-xingyi.html",
+   "section": "character-xuezhishaonv",
+   "inject": "minimal",
+   "thumb": "static/img/editions/xuezhishaonv-xingyi.jpg",
+   "pages": {
+    "character-xuezhishaonv": "skins/xuezhishaonv-xingyi/character-xuezhishaonv.html"
+   }
+  },
+  {
+   "id": "guchensha-yunzhan",
+   "name": "日观峰",
+   "tag": "",
+   "note": "米纸水墨群山红日、云海栈道孤人，古典亮色版。",
+   "source": "skins/_source/guchensha-yunzhan.html",
+   "section": "character-guchensha",
+   "inject": "minimal",
+   "thumb": "static/img/editions/guchensha-yunzhan.jpg",
+   "pages": {
+    "character-guchensha": "skins/guchensha-yunzhan/character-guchensha.html"
+   }
+  },
+  {
+   "id": "juxingzhihui-lingchun",
+   "name": "灵椿",
+   "tag": "",
+   "note": "深青宇宙巨树、青绿荧光数据流，科幻暗色版。",
+   "source": "skins/_source/juxingzhihui-lingchun.html",
+   "section": "character-juxingzhihui",
+   "inject": "minimal",
+   "thumb": "static/img/editions/juxingzhihui-lingchun.jpg",
+   "pages": {
+    "character-juxingzhihui": "skins/juxingzhihui-lingchun/character-juxingzhihui.html"
+   }
+  },
+  {
+   "id": "sunwukong-lingtai",
+   "name": "灵台夜狩",
+   "tag": "",
+   "note": "金甲大圣月夜星图、云纹，暗色版。",
+   "source": "skins/_source/sunwukong-lingtai.html",
+   "section": "character-sunwukong",
+   "inject": "minimal",
+   "thumb": "static/img/editions/sunwukong-lingtai.jpg",
+   "pages": {
+    "character-sunwukong": "skins/sunwukong-lingtai/character-sunwukong.html"
+   }
+  },
+  {
+   "id": "mozhe-mijing",
+   "name": "花园迷径",
+   "tag": "",
+   "note": "米纸网格迷宫花园铜版画、赭红点缀，亮色古典卷首。",
+   "source": "skins/_source/mozhe-mijing.html",
+   "section": "character-mozhe",
+   "inject": "minimal",
+   "thumb": "static/img/editions/mozhe-mijing.jpg",
+   "pages": {
+    "character-mozhe": "skins/mozhe-mijing/character-mozhe.html"
+   }
+  },
+  {
+   "id": "mozhe-xingluo",
+   "name": "星络",
+   "tag": "",
+   "note": "暗蓝金线星系网络、星体旋臂，暗色典章阅读器。",
+   "source": "skins/_source/mozhe-xingluo.html",
+   "section": "character-mozhe",
+   "inject": "minimal",
+   "thumb": "static/img/editions/mozhe-xingluo.jpg",
+   "pages": {
+    "character-mozhe": "skins/mozhe-xingluo/character-mozhe.html"
+   }
+  },
+  {
+   "id": "mozhe-qingke",
+   "name": "青柯",
+   "tag": "",
+   "note": "墨绿深色、青绿荧光发光巨树盘根，暗色静心版。",
+   "source": "skins/_source/mozhe-qingke.html",
+   "section": "character-mozhe",
+   "inject": "minimal",
+   "thumb": "static/img/editions/mozhe-qingke.jpg",
+   "pages": {
+    "character-mozhe": "skins/mozhe-qingke/character-mozhe.html"
+   }
+  },
+  {
+   "id": "starkiller-chixiao",
+   "name": "赤霄贯星",
+   "tag": "",
+   "note": "深蓝黑、激光贯穿冰封行星、赤红光束，科幻档案暗色版。",
+   "source": "skins/_source/starkiller-chixiao.html",
+   "section": "character-starkiller",
+   "inject": "minimal",
+   "thumb": "static/img/editions/starkiller-chixiao.jpg",
+   "pages": {
+    "character-starkiller": "skins/starkiller-chixiao/character-starkiller.html"
+   }
+  },
+  {
+   "id": "starkiller-liexing",
+   "name": "裂星痕",
+   "tag": "",
+   "note": "黑底行星劈裂、金色能量流、红核，暗色版。",
+   "source": "skins/_source/starkiller-liexing.html",
+   "section": "character-starkiller",
+   "inject": "minimal",
+   "thumb": "static/img/editions/starkiller-liexing.jpg",
+   "pages": {
+    "character-starkiller": "skins/starkiller-liexing/character-starkiller.html"
+   }
+  },
+  {
+   "id": "xingshen-heng",
+   "name": "星衡",
+   "tag": "",
+   "note": "深蓝星空、金色浑天星轨罗盘，暗色华美版。",
+   "source": "skins/_source/xingshen-heng.html",
+   "section": "character-xingshen",
+   "inject": "minimal",
+   "thumb": "static/img/editions/xingshen-heng.jpg",
+   "pages": {
+    "character-xingshen": "skins/xingshen-heng/character-xingshen.html"
+   }
+  },
+  {
+   "id": "xingshen-zhixing",
+   "name": "织星",
+   "tag": "",
+   "note": "纯黑底、白色星丝神经网络与黑洞漩涡，极简冷峻暗色版。",
+   "source": "skins/_source/xingshen-zhixing.html",
+   "section": "character-xingshen",
+   "inject": "minimal",
+   "thumb": "static/img/editions/xingshen-zhixing.jpg",
+   "pages": {
+    "character-xingshen": "skins/xingshen-zhixing/character-xingshen.html"
+   }
+  },
+  {
+   "id": "baiguang-gufeng",
+   "name": "孤峰照夜",
+   "tag": "",
+   "note": "黑底孤峰星夜、峰顶白光刺破天幕，冷蓝暗色版。",
+   "source": "skins/_source/baiguang-gufeng.html",
+   "section": "character-baiguang",
+   "inject": "minimal",
+   "thumb": "static/img/editions/baiguang-gufeng.jpg",
+   "pages": {
+    "character-baiguang": "skins/baiguang-gufeng/character-baiguang.html"
+   }
+  },
+  {
+   "id": "baiguang-huanji",
+   "name": "环极",
+   "tag": "",
+   "note": "深蓝黑、发光同心圆轨道仪与中心白核，精密冷光暗色版。",
+   "source": "skins/_source/baiguang-huanji.html",
+   "section": "character-baiguang",
+   "inject": "minimal",
+   "thumb": "static/img/editions/baiguang-huanji.jpg",
+   "pages": {
+    "character-baiguang": "skins/baiguang-huanji/character-baiguang.html"
+   }
+  },
+  {
+   "id": "shiva-yeke",
+   "name": "三目夜刻",
+   "tag": "",
+   "note": "暗紫褐版画、湿婆三目侧颜、三叉戟与雪山曼陀罗，暗色史诗版。",
+   "source": "skins/_source/shiva-yeke.html",
+   "section": "character-shiva",
+   "inject": "minimal",
+   "thumb": "static/img/editions/shiva-yeke.jpg",
+   "pages": {
+    "character-shiva": "skins/shiva-yeke/character-shiva.html"
+   }
+  },
+  {
+   "id": "zeus",
+   "name": "雷霆",
+   "tag": "",
+   "note": "米黄纸张、希腊版画宙斯主视觉、朱红量级标注，亮色古典定级卷。",
+   "source": "skins/_source/zeus.html",
+   "section": "character-zeus",
+   "inject": "minimal",
+   "thumb": "static/img/editions/zeus.jpg",
+   "pages": {
+    "character-zeus": "skins/zeus/character-zeus.html"
+   }
+  },
+  {
+   "id": "vishnu",
+   "name": "四臂",
+   "tag": "",
+   "note": "青金色调毗湿奴坐莲主视觉、红金配色，亮色神话判定档案。",
+   "source": "skins/_source/vishnu.html",
+   "section": "character-vishnu",
+   "inject": "minimal",
+   "thumb": "static/img/editions/vishnu.jpg",
+   "pages": {
+    "character-vishnu": "skins/vishnu/character-vishnu.html"
+   }
+  },
+  {
+   "id": "luya",
+   "name": "白光",
+   "tag": "",
+   "note": "葫芦白光本体、暗奇点与卷轴双主视觉，亮色考订典藏卷。",
+   "source": "skins/_source/luya.html",
+   "section": "character-luya",
+   "inject": "minimal",
+   "thumb": "static/img/editions/luya.jpg",
+   "pages": {
+    "character-luya": "skins/luya/character-luya.html"
+   }
+  },
+  {
+   "id": "pilu",
+   "name": "华藏",
+   "tag": "",
+   "note": "古籍版画风、莲花海与竖排大字、朱红量级尺，八十华严定级书。",
+   "source": "skins/_source/pilu.html",
+   "section": "character-pilu",
+   "inject": "minimal",
+   "thumb": "static/img/editions/pilu.jpg",
+   "pages": {
+    "character-pilu": "skins/pilu/character-pilu.html"
+   }
+  },
+  {
+   "id": "pilu-glm",
+   "name": "遍照",
+   "tag": "",
+   "note": "留白雅致、淡金莲花暗纹、侧边竖排导航，光明遍照判定书。",
+   "source": "skins/_source/pilu-glm.html",
+   "section": "character-pilu",
+   "inject": "minimal",
+   "thumb": "static/img/editions/pilu-glm.jpg",
+   "pages": {
+    "character-pilu": "skins/pilu-glm/character-pilu.html"
+   }
+  },
+  {
+   "id": "wuxian-infinity",
+   "name": "六枢",
+   "tag": "",
+   "note": "无限宝石六色主视觉、漫威漫画宇宙级定级页。",
+   "source": "skins/_source/wuxian-infinity.html",
+   "section": "character-wuxianbaoshi",
+   "inject": "minimal",
+   "thumb": "static/img/editions/wuxian-infinity.jpg",
+   "pages": {
+    "character-wuxianbaoshi": "skins/wuxian-infinity/character-wuxianbaoshi.html"
+   }
+  },
+  {
+   "id": "mozhe-garden",
+   "name": "园丁",
+   "tag": "",
+   "note": "花园系列改版定级、阶梯塔主视觉，留白米纸档案式。",
+   "source": "skins/_source/mozhe-garden.html",
+   "section": "character-mozhe",
+   "inject": "minimal",
+   "thumb": "static/img/editions/mozhe-garden.jpg",
+   "pages": {
+    "character-mozhe": "skins/mozhe-garden/character-mozhe.html"
+   }
+  }
+ ]
 }
