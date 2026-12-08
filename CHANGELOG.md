@@ -4,6 +4,34 @@
 `(abc1234)` 是提交短哈希，可以直接 `git show` 看细节。
 皮肤的设计取舍写在 `README.md`，用户的硬性要求与约定写在 `docs/需求与约定.md`。
 
+## 2026-12-08（第二十八批）· 128.zip 接入：4 个新角色整页默认界面 + 3 套新增皮肤 / SW pw-v115→v116
+
+**来源**：用户上传 `128.zip`（70MB，7 套成品整页定级页面），经确认按「新加入角色都是默认角色界面、有多余页面才是皮肤」接入；宙斯档位用户裁定按 `系▽`（order 57）落位，其余按各页面结论落档。
+
+**4 个新角色（整页升格为默认角色界面，第二类产物基底 + `<base>`）**：
+| 角色 | slug | 档位（order） | 默认页基底 | 定级原文 |
+|---|---|---|---|---|
+| 宙斯 | `zeus` | 系▽ 弱恒星系（57）· 页面原写「弱化弱恒星系 9.1×10⁴⁸ J」，用户裁定按系▽落位 | `zeus` | 自带 zeus.md |
+| 毗湿奴 | `vishnu` | 团▽ 弱星团（62） | `vishnu` | 自带 vishnu.md |
+| 陆压 | `luya` | 宇☆ 超宇宙（82）· 正判 2.2×10¹⁹⁰ J / 保底宇◆ | `luya` | 页面渲染正文提取（包内无独立 md） |
+| 毘卢遮那佛 | `pilu` | 广·塔 幂塔段（83） | `pilu`（opus 版） | 自带 source.md |
+
+**3 套新增皮肤（已有角色 / 同角色第二套）**：
+- `pilu-glm`「遍照」：毘卢遮那佛第二套（GLM 版），与默认页 `pilu`「华藏」互切。
+- `wuxian-infinity`「六枢」：无限宝石新页（已有角色，现从"仅默认页"变为有专属皮肤）。
+- `mozhe-garden`「园丁」：莫哲新页（花园系列改版，另加第 4 套）。
+
+**配套改动**：
+- `data/characters.json` 29→33；4 份定级原文归档到 `data/docs/characters/`（陆压由页面渲染正文提取，逐字一致）。
+- `data/editions.json` 49→56（含 default），`default.pages` 补 4 个新角色入口。
+- 7 套成品 HTML → `skins/_source/`，images/fonts 资源随附 `skins/<id>/`；7 套补 `viewport-fit=cover` + `env(safe-area-inset-top)` 真机安全区避让。
+- 配图：4 套新角色 `card-800.webp`（800×450）+ 竖版 portrait（1024×1536）+ 7 张皮肤缩略图（640×400，从首屏截图裁切）。
+- `build_site.py`：`PROMOTED_CHARACTER_SLUGS` / `PROMOTED_PRODUCT_DEFAULTS` 各加 4 项，`SKIN_STATUS_BAR_MODE` 加 7 项（均首屏亮色 default）。
+- `tools/check_no_stale_default.py` + `tools/audit_site.py` 7b：新增 `FOURTH_BATCH` 4 角色守卫与 STRIP_SLUGS，扩到 33 页。
+- `tools/grading_baseline.json`：`--update-baseline` 更新到 33 角色 / 33 归档，`tiers.json` 指纹未变（98 档零改动）。
+
+**验证**：`build_site.py` 重建成功（33 角色页 / 55 套皮肤产物）；`audit_site.py` 全过（切换器 113 卡 0 缺失、定级基线 0 异常、7b 33 页 + 72 切换器 0 异常）；`check_no_stale_default.py` 33 页 GREEN；浏览器 10 页 × 桌面/手机共 128 项全过（0 JS 错误 / 0 破图 / 0 请求失败 / 0 横向溢出；宙斯/毗湿奴/陆压切换器按单皮肤收起、毘卢遮那佛两套与无限宝石/莫哲切换器正常有卡）；首页精选均匀抽 8 位末位仍为 tianren（order 94），规则未破坏。定级正文、98 档数值、tiers.json 零改动。
+
 ## 2026-12-04（第二十七批）· 全站框架/跳转/切换器审查清单落地（38 提交）/ SW pw-v113→v114
 
 **来源**：用户给出四份审查合并去重、逐条核实的修改清单，要求按条目逐条改、每条一提交、做完整轮推新分支 `fix/audit-1204`（不动 main）。清单基准 `0d01406`。动手前 `git pull` + 读 AGENTS.md/需求与约定 + 空跑 `build_site.py` 确认幂等（0 变化）。
