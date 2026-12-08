@@ -46,7 +46,11 @@
     "character-zeus": "character/zeus.html",
     "character-vishnu": "character/vishnu.html",
     "character-luya": "character/luya.html",
-    "character-pilu": "character/pilu.html"
+    "character-pilu": "character/pilu.html",
+    "character-odin": "character/odin.html",
+    "character-izanagi": "character/izanagi.html",
+    "character-yuanshi": "character/yuanshi.html",
+    "character-tianshi": "character/tianshi.html"
    }
   },
   {
@@ -764,6 +768,97 @@
    "thumb": "static/img/editions/mozhe-garden.jpg",
    "pages": {
     "character-mozhe": "skins/mozhe-garden/character-mozhe.html"
+   }
+  },
+  {
+   "id": "odin",
+   "name": "神谕",
+   "tag": "",
+   "note": "米黄纸张、北欧版画质感、竖排量级尺，亮色神话合集定级卷。",
+   "source": "skins/_source/odin.html",
+   "section": "character-odin",
+   "inject": "minimal",
+   "thumb": "static/img/editions/odin.jpg",
+   "pages": {
+    "character-odin": "skins/odin/character-odin.html"
+   }
+  },
+  {
+   "id": "izanagi",
+   "name": "海渊",
+   "tag": "",
+   "note": "黑金深色、海浪持矛神像、国▽量级标注，日本神话合集定级档案。",
+   "source": "skins/_source/izanagi.html",
+   "section": "character-izanagi",
+   "inject": "minimal",
+   "thumb": "static/img/editions/izanagi.jpg",
+   "pages": {
+    "character-izanagi": "skins/izanagi/character-izanagi.html"
+   }
+  },
+  {
+   "id": "izanagi-gemini",
+   "name": "卷宗",
+   "tag": "",
+   "note": "米纸朱红档案风、实测面积地图、双栏量级对照，日本神话裁定正本。",
+   "source": "skins/_source/izanagi-gemini.html",
+   "section": "character-izanagi",
+   "inject": "minimal",
+   "thumb": "static/img/editions/izanagi-gemini.jpg",
+   "pages": {
+    "character-izanagi": "skins/izanagi-gemini/character-izanagi.html"
+   }
+  },
+  {
+   "id": "yuanshi",
+   "name": "赤书",
+   "tag": "",
+   "note": "米纸朱红线装书风、玉衡罗盘、不落档标注，道教经典裁定卷。",
+   "source": "skins/_source/yuanshi.html",
+   "section": "character-yuanshi",
+   "inject": "minimal",
+   "thumb": "static/img/editions/yuanshi.jpg",
+   "pages": {
+    "character-yuanshi": "skins/yuanshi/character-yuanshi.html"
+   }
+  },
+  {
+   "id": "tianshi",
+   "name": "天穹",
+   "tag": "",
+   "note": "米黄留白学术档案、金色天穹主视觉、朱红星☆标注，逐日倍数定级档案。",
+   "source": "skins/_source/tianshi.html",
+   "section": "character-tianshi",
+   "inject": "minimal",
+   "thumb": "static/img/editions/tianshi.jpg",
+   "pages": {
+    "character-tianshi": "skins/tianshi/character-tianshi.html"
+   }
+  },
+  {
+   "id": "zeus-fable",
+   "name": "雷火",
+   "tag": "",
+   "note": "米黄纸张、希腊版画宙斯、竖排量级尺，亮色古典定级卷（fable 版）。",
+   "source": "skins/_source/zeus-fable.html",
+   "section": "character-zeus",
+   "inject": "minimal",
+   "thumb": "static/img/editions/zeus-fable.jpg",
+   "pages": {
+    "character-zeus": "skins/zeus-fable/character-zeus.html"
+   }
+  },
+  {
+   "id": "rules-v6",
+   "name": "恒星典",
+   "tag": "",
+   "note": "深色星空、橙红恒星主视觉、量级标尺卡片，衡天体系第六版规则整页皮肤。",
+   "source": "skins/_source/rules-v6.html",
+   "section": "rules",
+   "inject": "minimal",
+   "thumb": "static/img/editions/rules-v6.jpg",
+   "pages": {
+    "rules": "skins/rules-v6/rules.html"
    }
   }
  ]
