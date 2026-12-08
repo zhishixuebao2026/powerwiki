@@ -46,7 +46,12 @@ FOURTH_BATCH = [
     ("zeus", "zeus"), ("vishnu", "vishnu"),
     ("luya", "luya"), ("pilu", "pilu"),
 ]
-for _s, _e in FOURTH_BATCH:
+# 2026-12-08 第五批 4 个新角色（1288.zip + 天师包）整页升格默认
+FIFTH_BATCH = [
+    ("odin", "odin"), ("izanagi", "izanagi"),
+    ("yuanshi", "yuanshi"), ("tianshi", "tianshi"),
+]
+for _s, _e in FOURTH_BATCH + FIFTH_BATCH:
     GUARDS[f"character/{_s}.html"] = [f'data-pw-edition="{_e}"']
 STALE_MARK = "fade-on-load"  # 旧标准页（会闪屏）的特征
 
@@ -55,7 +60,7 @@ STALE_MARK = "fade-on-load"  # 旧标准页（会闪屏）的特征
 # 这些角色的【所有页面】（默认页 + 皮肤页）切换器都必须：无 default 卡、当前卡居首、
 # 返回角色档案入口在。第一批（御兔等）走 DEFAULT_ALIAS 改名，default 卡是有意保留的
 # 唯一回默认入口，不在此断言内。
-STRIP_SLUGS = ["pangu", "starkiller", "nvwa", "shiva", "juxingzhihui"] + [s for s, _ in THIRD_BATCH] + [s for s, _ in FOURTH_BATCH]
+STRIP_SLUGS = ["pangu", "starkiller", "nvwa", "shiva", "juxingzhihui"] + [s for s, _ in THIRD_BATCH] + [s for s, _ in FOURTH_BATCH] + [s for s, _ in FIFTH_BATCH]
 
 def _check_dock(rel: str, html: str, fails: list) -> None:
     """校验一个页面的切换器：无冗余 default 卡 + 当前卡置顶 + 返回入口在。"""

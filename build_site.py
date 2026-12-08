@@ -106,6 +106,14 @@ SKIN_STATUS_BAR_MODE: Dict[str, str] = {
     "pilu-glm": "default",
     "wuxian-infinity": "default",
     "mozhe-garden": "default",
+    # 2026-12-08 新增 7 套（1288.zip + 天师包）：izanagi/rules-v6 深色首屏，其余亮色
+    "odin": "default",
+    "izanagi": "black",
+    "izanagi-gemini": "default",
+    "yuanshi": "default",
+    "tianshi": "default",
+    "zeus-fable": "default",
+    "rules-v6": "black",
 }
 
 
@@ -180,6 +188,8 @@ PROMOTED_CHARACTER_SLUGS = {
     "suzhou", "xingshen", "mozhe", "tianren", "divinity",
     # 2026-12-08 用户上传 128.zip：4 个新角色的整页定级页升格为默认角色界面。
     "zeus", "vishnu", "luya", "pilu",
+    # 2026-12-08 用户上传 1288.zip + 天师包：4 个新角色整页升格为默认角色界面。
+    "odin", "izanagi", "yuanshi", "tianshi",
 }
 
 # 第二批升格（5 个）的「皮肤 id → 角色 slug → 产物基底」映射。
@@ -219,6 +229,11 @@ PROMOTED_PRODUCT_DEFAULTS = [
     ("vishnu", "vishnu"),
     ("luya", "luya"),
     ("pilu", "pilu"),
+    # 2026-12-08 新增 4 角色（1288.zip + 天师包）。伊邪那岐两套：izanagi 做默认、izanagi-gemini 做皮肤。
+    ("odin", "odin"),
+    ("izanagi", "izanagi"),
+    ("yuanshi", "yuanshi"),
+    ("tianshi", "tianshi"),
 ]
 
 

@@ -523,6 +523,10 @@ def main():
     _fourth = [("zeus", "zeus"), ("vishnu", "vishnu"), ("luya", "luya"), ("pilu", "pilu")]
     for _s, _e in _fourth:
         _guards[f"character/{_s}.html"] = [f'data-pw-edition="{_e}"']
+    # 第五批 4 个新角色（2026-12-08，1288.zip + 天师包）
+    _fifth = [("odin", "odin"), ("izanagi", "izanagi"), ("yuanshi", "yuanshi"), ("tianshi", "tianshi")]
+    for _s, _e in _fifth:
+        _guards[f"character/{_s}.html"] = [f'data-pw-edition="{_e}"']
     for _rel, _markers in _guards.items():
         _f = Path(__file__).resolve().parent.parent / _rel
         if not _f.exists():
@@ -538,7 +542,7 @@ def main():
     # 皮肤页切换器一致性（2026-11-29）：覆盖上次遗漏的 skins/*/ 生成路径。
     # 第二/三批升格角色的所有页面（默认页+皮肤页）切换器须：无 default 卡、当前卡置顶、
     # 返回入口在。第一批走 DEFAULT_ALIAS 改名、default 卡是有意保留的唯一回默认入口，跳过。
-    _strip_slugs = ["pangu", "starkiller", "nvwa", "shiva", "juxingzhihui"] + [s for s, _ in _third] + [s for s, _ in _fourth]
+    _strip_slugs = ["pangu", "starkiller", "nvwa", "shiva", "juxingzhihui"] + [s for s, _ in _third] + [s for s, _ in _fourth] + [s for s, _ in _fifth]
     _dock_pages = [f"character/{s}.html" for s in _strip_slugs]
     for _sp in sorted((Path(__file__).resolve().parent.parent / "skins").glob("*/character-*.html")):
         if _sp.stem[len("character-"):] in _strip_slugs:
