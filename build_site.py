@@ -114,6 +114,8 @@ SKIN_STATUS_BAR_MODE: Dict[str, str] = {
     "tianshi": "default",
     "zeus-fable": "default",
     "rules-v6": "black",
+    # 2026-12-10 天师第二套皮肤「衡天」（K3.1PROMAX_gemini-4-neon_OPUS5.5 天师定级页面）：亮色米黄首屏
+    "tianshi-hengtian": "default",
 }
 
 

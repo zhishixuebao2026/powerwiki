@@ -860,6 +860,19 @@
    "pages": {
     "rules": "skins/rules-v6/rules.html"
    }
+  },
+  {
+   "id": "tianshi-hengtian",
+   "name": "衡天",
+   "tag": "",
+   "note": "米黄朱红衡天定级档案、圆形标本视窗、逐日复利倍数标尺与断口星☆标注。",
+   "source": "skins/_source/tianshi-hengtian.html",
+   "section": "character-tianshi",
+   "inject": "minimal",
+   "thumb": "static/img/editions/tianshi-hengtian.jpg",
+   "pages": {
+    "character-tianshi": "skins/tianshi-hengtian/character-tianshi.html"
+   }
   }
  ]
 }
