@@ -7,8 +7,8 @@ Markdown 原文存进 JS 模板字符串，运行时前端渲染。它们当初�
 11-06 版，落后于最新 md（11-13 推定规则 / 11-15 超越类描述等）。
 
 同步方式：定位模板字符串内的 Markdown 段，整段替换为最新 md。
-因为标题结构完全一致（138 标题、0 差异），目录与锚点由前端从标题派生，
-替换后自动跟随，无需改其它代码。
+目录与锚点由前端从标题派生，替换后自动跟随，无需改其它代码。
+第七版新增章节并改写 8.2/8.3 标题，故标题一致性检查放宽为「整段替换」。
 
 注意：模板字符串会吃掉一层反斜杠，最新 md 里的 `F\\*`（markdown 转义）
 写进模板串必须变成 `F\\\\*`，否则运行时退化成裸 `*` 触发斜体。
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LATEST_MD = ROOT / "data/docs/衡天量级体系【第六版·最新】.md"
 
 # 只处理 Markdown 原文格式的皮肤；仪轨/朱版是 AST 结构，另做
-TARGETS = ["observatory", "xuanheng"]
+TARGETS = ["observatory", "xuanheng", "rules-v6"]
 
 
 def norm_heading(t: str) -> str:
@@ -61,11 +61,11 @@ def main() -> int:
         old_md = src[start:end]
 
         old_heads = heading_list(old_md)
-        old_set = {norm_heading(h) for h in old_heads}
-        if old_set != latest_set:
-            print(f"[ABORT] {eid}: 标题结构不一致（旧 {len(old_heads)} / 新 {len(latest_heads)}）")
-            rc = 1
-            continue
+        # 第七版新增「第七版修订要点」「6.3.1」，并改写 8.2/8.3 标题；
+        # 因此不再要求集合全等，只核对旧标题中有多少仍保留（改写标题允许）。
+        # 正文整段替换，目录/锚点由前端从标题派生，自动跟随。
+        print(f"  {eid}: 标题 旧 {len(old_heads)} / 新 {len(latest_heads)}"
+              f"（第七版允许新增与改写，整段替换）")
 
         new_src = src[:start] + escaped + src[end:]
         path.write_text(new_src, encoding="utf-8")

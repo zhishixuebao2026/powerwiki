@@ -2737,13 +2737,13 @@ def build_fulltext_doc_page(
 
     rules_tab_cls = "codex-tab active" if active_nav == "rules" else "codex-tab"
     mat_tab_cls = "codex-tab active" if active_nav == "materials" else "codex-tab"
-    version_label = "第六版 · 2026.11.15 修订（8.4 超越者定档 · 1.3 推定链 · 1.4 境界推定 · 1.7.1 保底量级）" if active_nav == "rules" else "第二版 · 物理参考"
+    version_label = "第七版 · 2026.12.09 发布（8.2/8.3 论外级比较改写 · 6.3.1 宇宙尺寸取法 · 范围对照）" if active_nav == "rules" else "第二版 · 物理参考"
 
     body = f"""
     <div class="container">
       <header class="codex-header">
         <nav class="codex-tabs" aria-label="规则与资料切换">
-          <a class="{rules_tab_cls}" href="rules.html">衡天体系 · 第六版</a>
+          <a class="{rules_tab_cls}" href="rules.html">衡天体系 · 第七版</a>
           <a class="{mat_tab_cls}" href="materials.html">材质与能量 · 第二版</a>
         </nav>
         <div class="codex-folio">
@@ -2984,8 +2984,8 @@ def build_search_index_bundle(
             {
                 "type": "rules",
                 "code": "",
-                "title": f"衡天第六版 · {sec['title']}",
-                "badge": "衡天第六版",
+                "title": f"衡天第七版 · {sec['title']}",
+                "badge": "衡天第七版",
                 "pinyin": "",
                 "text": clean_txt,
                 "url": f"rules.html#{sec['id']}",
@@ -4245,7 +4245,7 @@ def main() -> None:
     rules_html, rules_sections, rules_title_to_id = build_fulltext_doc_page(
         page_id="rules",
         active_nav="rules",
-        title="衡天⊙ 多维战力量级体系（第六版·全文）",
+        title="衡天⊙ 多维战力量级体系（第七版·全文）",
         subtitle="核对判定通则、量级定义、无限类证据与图像测量规范。",
         source_filename="衡天量级体系【第六版·最新】.md",
         masthead_img="static/img/cosmos-eclipse.jpg",

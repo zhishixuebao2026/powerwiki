@@ -13,7 +13,7 @@
   inline = {t:x,v} | {t:b,c:[inline]} | {t:br}
 
 标题 id：原文件里是手工 slug（"10.8" 保留点，"11.2" 变 "11-2"），无法推导。
-因此**按标题原文复用现有 toc 的 id**；标题 138 条与 md 完全一致，全部可复用。
+因此**优先按标题原文复用现有 toc 的 id**；第七版新增/改写的标题没有旧 id，按 slug() 生成（风格一致）。
 """
 from __future__ import annotations
 
@@ -329,10 +329,12 @@ def apply_latest() -> int:
     from collections import Counter
     print("新 sections:", len(new["sections"]), " toc:", len(new["toc"]),
           dict(Counter(b["t"] for s_ in new["sections"] for b in s_["blocks"])))
-    missing = [t["title"] for t in new["toc"] if t["id"] == slug(t["title"]) and t["title"] not in ids]
-    if missing:
-        print("[ABORT] 有标题找不到原 id：", missing[:5])
-        return 1
+    # 第七版新增「第七版修订要点」「6.3.1」并改写 8.2/8.3 标题，这些标题在旧
+    # toc 里没有对应 id，按 slug() 生成新 id（风格与现有手工 id 一致）。
+    # 站内锚点均从各自标题派生、无跨页硬编码引用旧 slug，故允许新增。
+    added = [t["title"] for t in new["toc"] if t["title"] not in ids]
+    if added:
+        print(f"  新增标题 {len(added)} 条（分配 slug id）:", added[:6])
     body = json.dumps(new, ensure_ascii=False, separators=(",", ":"))
     body_esc = body.replace("\\", "\\\\").replace("'", "\\'")
     a, b = extract_y4(html)
